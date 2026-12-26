@@ -1,0 +1,2 @@
+{"name":"DoomsDraw","short_name":"DoomsDraw","description":"One clue. Seven heroes. One fighter. An unofficial fan game based on Marvel characters.","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#FFC629","theme_color":"#FFC629",
+"icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

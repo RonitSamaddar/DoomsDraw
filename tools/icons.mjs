@@ -1,0 +1,7 @@
+import {launch} from './lib.mjs';import {serve} from './serve.mjs';import {fileURLToPath} from 'node:url';
+const s=await serve(fileURLToPath(new URL('../app/',import.meta.url)),4190),b=await launch(),p=await b.newPage({viewport:{width:512,height:512}});
+await p.goto('http://localhost:4190/manifest.webmanifest');
+for(const z of[180,192,512]){await p.setViewportSize({width:z,height:z});await p.setContent('<body style="margin:0"></body>');
+ await p.evaluate(async z=>{const{figure,burst}=await import('http://localhost:4190/js/art.js');const picks=[14,38,52,47,58,8,22];document.body.innerHTML=`<style>*{margin:0}.w{width:${z}px;height:${z}px;background:#5A2065;position:relative;overflow:hidden}.w>svg{position:absolute}.cut{fill:none;stroke:#170C1B;stroke-width:7;stroke-linejoin:round}.mis{fill:#F0402E;transform:translate(4px,4px)}.shade{fill:#170C1B;opacity:.62}.line{fill:none;stroke:#170C1B;stroke-width:4}.eyes{fill:#FFF1D0;stroke:#170C1B;stroke-width:5;paint-order:stroke}[data-part="6"]{display:none}</style><div class="w"><svg viewBox="0 0 100 100" style="inset:-18%;width:136%;height:136%"><path d="${burst(15,49,27,6)}" fill="#FFC629" stroke="#170C1B" stroke-width="1.6"/></svg>${figure(picks)}</div>`;const f=document.querySelector('.fighter');f.style.cssText='width:112%;height:auto;left:-7%;top:14%'},z);
+ await p.screenshot({path:`app/icons/icon-${z}.png`})}
+await b.close();s.close();

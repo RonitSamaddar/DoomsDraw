@@ -1,0 +1,79 @@
+# DoomsDraw
+
+**One clue. Seven heroes. One fighter.**
+
+DoomsDraw is a free, single-player strategy game where you build one custom fighter out of seven Marvel characters to defeat a villain. Take the strength of one, the speed of another and the mind of a third, until all seven traits are filled. Then watch your creation battle the villain, trait by trait.
+
+The catch: every rating stays hidden until the battle, and all you know about the villain is one short clue. Winning comes down to reading that clue, knowing your heroes and choosing the right trait from each. A game is just seven quick picks, and it runs in any modern browser or from your phone's home screen, with no sign-up.
+
+Inspired by the "build a Marvel character" filters on TikTok.
+
+> **Disclaimer:** This is an unofficial fan game. It is not connected to, endorsed by or sponsored by Marvel. Marvel character names belong to their owners and are used here only to identify the characters. The game contains no Marvel artwork or logos. Ratings, clues and hints are personal opinions, not official figures.
+
+<!-- LIVE LINK: after the first deploy, replace this comment with: **[Play DoomsDraw](https://your-link.vercel.app)** -->
+
+![Four phone screens: the home poster, choosing a trait from Adam Warlock, a battle against Hela, and a winning result with grade S](screenshots/game.jpg)
+
+## How to play
+
+1. Read the villain's clue.
+2. Each round, pick 1 of 3 characters and choose the one trait your fighter takes from them.
+3. Fill all 7 traits: Strength, Speed, Magic, Combat, Tech, Intelligence and Power. Every choice is final, and you get 1 reroll.
+4. Watch the battle. Win at least 4 of the 7 traits to beat the villain.
+
+Every character has a hidden rating from 0 to 100 in each trait. Luck decides which characters you are offered, never the fight: the same fighter always gets the same result against the same villain.
+
+| Mode | What it is |
+| --- | --- |
+| Solo | One draft against a random villain |
+| Gauntlet | Twelve villains in a row. Upgrade your fighter between fights. One loss ends the run |
+| Daily | The same villain and draws for everyone that day. One try |
+
+## Put it on your phone
+
+**iPhone:** open the game in Safari, tap Share, then Add to Home Screen.
+**Android:** open it in Chrome, then choose Add to Home screen from the menu.
+
+It opens full screen and works offline after the first visit.
+
+## Good to know
+
+- Progress is saved in your browser on that device. There are no accounts, ads or tracking.
+- Clearing your browser data clears your progress. On iPhone, the Home Screen version keeps its own progress, separate from Safari.
+- The game works by keyboard, follows your light or dark setting, and respects reduced motion.
+
+## Run it yourself
+
+You need [Node.js](https://nodejs.org) (built with version 24). Download or clone this repository, then in its folder:
+
+```
+npm run serve
+```
+
+Open http://localhost:4173. You don't need to install any packages just to play.
+
+## For developers
+
+**Spoiler warning:** `app/js/data.js` and `app/js/rules.js` hold every hidden rating and rule. Play a few games first.
+
+The game is plain HTML, CSS and JavaScript, with no framework, build step or server code.
+
+```
+app/              the whole game; this is the only folder that gets published
+  js/data.js      characters, villains and story lines
+  js/rules.js     scoring and battles, with no screen or storage code
+  js/engine.js    rounds, modes and turns
+  js/store.js     saved progress
+  js/app.js       screens and input
+  js/art.js       generated card art and the stitched fighter
+  js/scene.js     live halftone villain scenes (WebGL)
+  sw.js           offline play
+tools/            local server, balance simulator, screenshots
+```
+
+- **Balance:** `npm run sim` plays hundreds of thousands of battles with four kinds of simulated player, using the same rules code as the game.
+- **Art:** everything is drawn by code. Card patterns come from the character's name alone, so they never hint at hidden ratings.
+
+### Publishing
+
+Any host for static files works: serve the `app` folder over https. On Vercel, import the repository and set **Root Directory** to `app` before deploying. No install or build command is needed.

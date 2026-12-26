@@ -1,0 +1,5 @@
+import http from 'node:http';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';
+const T={html:'text/html',js:'text/javascript',css:'text/css',png:'image/png',woff2:'font/woff2',webmanifest:'application/manifest+json'};
+export function serve(dir,port){const root=path.resolve(dir);return new Promise(ok=>{const s=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname));if(!p.startsWith(root)){r.writeHead(403).end();return}if(p.endsWith(path.sep))p+='index.html';
+  fs.readFile(p,(e,b)=>{if(e){r.writeHead(404).end();return}r.writeHead(200,{'content-type':T[p.split('.').pop()]||'application/octet-stream','cache-control':'no-store'});r.end(b)})});s.listen(port,()=>ok(s))})}
+if(import.meta.url===pathToFileURL(process.argv[1]).href){const port=+(process.env.PORT||process.argv[3]||4173);await serve(process.argv[2]||fileURLToPath(new URL('../app/',import.meta.url)),port);console.log('http://localhost:'+port)}
