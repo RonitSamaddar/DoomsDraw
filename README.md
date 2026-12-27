@@ -10,7 +10,7 @@ Inspired by the "build a Marvel character" filters on TikTok.
 
 > **Disclaimer:** This is an unofficial fan game. It is not connected to, endorsed by or sponsored by Marvel. Marvel character names belong to their owners and are used here only to identify the characters. The game contains no Marvel artwork or logos. Ratings, clues and hints are personal opinions, not official figures.
 
-<!-- LIVE LINK: after the first deploy, replace this comment with: **[Play DoomsDraw](https://your-link.vercel.app)** -->
+**[Play DoomsDraw](https://doomsdraw.vercel.app)**
 
 ![Four phone screens: the home poster, choosing a trait from Adam Warlock, a battle against Hela, and a winning result with grade S](screenshots/game.jpg)
 
