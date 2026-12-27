@@ -1,0 +1,6 @@
+{
+  "normal": { "browserGroups": [4, 3], "simWorkers": 8, "aiPlayers": 4 },
+  "light": { "browserGroups": [3], "simWorkers": 4, "aiPlayers": 2 },
+  "lightBelowGB": 3,
+  "stopBelowGB": 2
+}

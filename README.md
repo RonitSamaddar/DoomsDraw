@@ -12,7 +12,7 @@ Inspired by the "build a Marvel character" filters on TikTok.
 
 **[Play DoomsDraw](https://doomsdraw.vercel.app)**
 
-![Four phone screens: the home poster, choosing a trait from Adam Warlock, a battle against Hela, and a winning result with grade S](screenshots/game.jpg)
+![Four phone screens: the home poster, choosing a trait from Adam Warlock, a battle against Hela, and a winning result with grade A](screenshots/game.jpg)
 
 ## How to play
 
@@ -26,7 +26,7 @@ Every character has a hidden rating from 0 to 100 in each trait. Luck decides wh
 | Mode | What it is |
 | --- | --- |
 | Solo | One draft against a random villain |
-| Gauntlet | Twelve villains in a row. Upgrade your fighter between fights. One loss ends the run |
+| Gauntlet | Thirteen villains in a row. Upgrade your fighter between fights. One loss ends the run |
 | Daily | The same villain and draws for everyone that day. One try |
 
 ## Put it on your phone
@@ -65,14 +65,15 @@ app/              the whole game; this is the only folder that gets published
   js/engine.js    rounds, modes and turns
   js/store.js     saved progress
   js/app.js       screens and input
-  js/art.js       generated card art and the stitched fighter
+  js/art.js       card pictures and the stitched fighter
   js/scene.js     live halftone villain scenes (WebGL)
+  cards/          one drawn picture per character
   sw.js           offline play
 tools/            local server, balance simulator, screenshots
 ```
 
 - **Balance:** `npm run sim` plays hundreds of thousands of battles with four kinds of simulated player, using the same rules code as the game.
-- **Art:** everything is drawn by code. Card patterns come from the character's name alone, so they never hint at hidden ratings.
+- **Art:** everything is drawn by code. Each character has an original cartoon picture, and the fighter's patterns come from the characters' names alone, so nothing gives away hidden ratings.
 
 ### Publishing
 

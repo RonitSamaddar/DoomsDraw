@@ -4,6 +4,9 @@ node_modules/
 # Private notes and spec, kept on this computer only
 docs/
 
+# Agent prompts, notes and drafts, kept on this computer only
+agents/
+
 # Secrets and local settings
 .env
 .env.*

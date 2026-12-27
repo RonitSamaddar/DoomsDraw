@@ -14,7 +14,7 @@ export function parse(md){
   return {villains,heroes,lines:Object.fromEntries(st.map(r=>[r[0],{good:r[1],bad:r[2]}]))};
 }
 const d=parse(md);
-heroesCheck();function heroesCheck(){if(d.heroes.length!==60||d.villains.length!==12)throw Error('count '+d.heroes.length)}
+heroesCheck();function heroesCheck(){if(d.heroes.length!==60||d.villains.length!==13)throw Error('count '+d.heroes.length)}
 // Shuffle order in the file by name so file order says nothing about type.
 d.heroes.sort((a,b)=>a.name<b.name?-1:1);
 const j=o=>JSON.stringify(o);

@@ -1,4 +1,4 @@
-// Live halftone press. One fragment shader draws thirteen original scenes, each picturing the words of a clue
+// Live halftone press. One fragment shader draws fourteen original scenes, each picturing the words of a clue
 // (never the villain's weakness), then prints them through two dot screens like a cheap comic.
 const FS=`precision highp float;uniform vec2 R,P;uniform float T,K,D;uniform int S;uniform vec3 C0,C1,C2;
 #define ro(a) mat2(cos(a),-sin(a),sin(a),cos(a))
@@ -50,6 +50,11 @@ else if(S==10){q=p-vec2(.2,.0)+P*.03;float r=length(q),a=atan(q.y,q.x);dk=.2;for
 else if(S==11){float c=fb(p*vec2(2.2,4.)+vec2(T*.05,0))+.35*fb(p*7.-T*.04);float cl=sm(-.12,.2,p.y+c*.3-.18);float t=T*.45,id=floor(t),fl=pow(1.-fract(t),5.)*step(.35,h1(vec2(id,2.)));fl=max(fl,K);dk=cl*(.35+.65*sm(.35,.75,c));lt=cl*sm(.62,.4,c)*(.35+.6*fl)+(1.-cl)*.14;
   float bxp=-.1+.7*(h1(vec2(id,4.))-.3);float w=0.;float yy=(p.y+.5)*7.;w=(ns(vec2(yy*1.4,id*3.))-.5)*.28+(ns(vec2(yy*4.,id))-.5)*.09;float b=abs(p.x-bxp-w);if(p.y>-.28&&p.y<.2){float L=sm(.016,.004,b)*step(.03,fl+.02);lt=max(lt,L);dk*=1.-L;lt=max(lt,.6*fl*sm(.25,.0,b));}
   for(int i=0;i<4;i++){float k=float(i),s=34.-k*7.;float x=(p.x+P.x*.02*k)*s+k*.5;float gy=-.25-k*.072;float f=fract(x)-.5,id2=floor(x);float hh=gy+.028+.008*k+.006*sin(id2*7.);if(p.y<hh&&(abs(f)<.3||p.y<gy)){dk=mod(k,2.)<1.?.95:.6;lt=mod(k,2.)<1.?.0:.2;}if(abs(f-.38)<.06&&p.y<hh+.05&&p.y>gy)dk=.95,lt=0.;}}
+else if(S==12){q=p+P*.04+vec2(0,.5);float row=floor(q.y/.34),y=q.y-row*.34,x=q.x+row*.37,i=floor(x/.1),f=x/.1-i,h=h1(vec2(i,row+2.)),k=h1(vec2(i*3.+7.,row+1.)),bh=.17+.12*h;
+  if(y<.026){dk=0.;lt=.45;if(y<.007)dk=1.,lt=0.;}else if(y<bh+.026&&abs(f-.5)<.47-.1*k){float o=step(.62,k);lt=o*.85*sm(1.,.3,f);dk=(1.-o)*(.25+.5*h)+o*.5*sm(.55,1.,f);if(abs(y-bh*.8)<.009){lt=1.-o;dk=o;}}else dk=1.;
+  vec2 b=p-vec2(.27+P.x*.05,-.2+.015*sin(T*.8));float X=abs(b.x),glow=sm(.55,.0,length((b-vec2(0,.14))*vec2(.9,.75)));dk*=1.-.75*glow;lt=max(lt,.55*glow);
+  float top=.05+.055*sin(clamp(X/.27,0.,1.)*3.14)-.02*X,pg=max(X-.27,max(b.y-top,-.045-b.y+.12*(top-.05)));if(pg<.016){dk=1.;lt=0.;}if(pg<0.){dk=0.;lt=1.;if(X<.007)dk=1.,lt=0.;float ln=abs(fract((b.y-top)*34.)-.5);if(ln>.36&&X>.035&&X<.235&&b.y<top-.02)dk=.8,lt=0.;}
+  for(int n=0;n<7;n++){float j=float(n),c=fract(T*.045+j*.143);vec2 g=b-vec2(sin(j*2.4+c*5.)*(.06+.2*c),.12+c*.6);g*=ro(sin(j+T*.3)*.5);g/=.75+.5*h1(vec2(j,3.));float v=mod(j,3.),r;r=v<.5?min(abs(length(g)-.03),sg(g,vec2(0,-.045),vec2(0,.045))):v<1.5?min(sg(g,vec2(-.03,-.03),vec2(0,.035)),min(sg(g,vec2(0,.035),vec2(.03,-.03)),sg(g,vec2(-.03,.005),vec2(.03,.005)))):min(abs(bx(g*ro(.785),vec2(.026))),length(g)-.006);if(r<.017&&c<.92){dk=1.;lt=0.;}if(r<.0075&&c<.92){lt=1.;dk=0.;}}}
 else {q=p-vec2(.0,.08)-P*.02;float a=atan(q.y,q.x);float r=length(q);lt=step(.1,sin(a*13.+T*.07))*sm(.0,.5,r)*.8;
   float m=p.y-.02-P.y*.02;float x=abs(p.x+P.x*.05);float sh=.36-.95*pow(x,1.5)+.05*ns(vec2(p.x*14.,2.))+.03*ns(vec2(p.x*40.,5.));float hd=.44-.0*x;float body=step(m,sh);float ex=x-.09;dk=body*(.45+.5*sm(-.4,.35,p.y));if(body>.5)lt=0.;
   float ey=bx((vec2(ex,p.y-.27))*ro(.32),vec2(.045,.009+.004*sin(T*.9)));if(ey<0.){lt=1.;dk=0.;}}
@@ -62,7 +67,7 @@ void main(){vec2 c=gl_FragCoord.xy;c+=K*6.*vec2(sin(c.y*.05+T*40.),0);vec3 o=C0;
  gl_FragColor=vec4(o,1.);}`;
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 // Bright ink per scene. Chosen by eye for the picture, checked in tests not to line up with weak types.
-export const ACCENT=['#FFC629','#7FD6C2','#FF6A4D','#FFC629','#FFE9B8','#7FD6C2','#FFB3A1','#FFE9B8','#FF6A4D','#FF6A4D','#FFC629','#7FD6C2'];
+export const ACCENT=['#A9CDE8','#F4B73F','#8BA8C0','#A9CDE8','#F6EBDD','#F4B73F','#F5CE86','#F6EBDD','#8BA8C0','#8BA8C0','#A9CDE8','#F4B73F','#F5CE86'];
 const live=new Set();let raf=0,last=0,ptr=[0,0],goal=[0,0];
 addEventListener('pointermove',e=>{goal=[e.clientX/innerWidth-.5,.5-e.clientY/innerHeight];document.documentElement.style.setProperty('--mx',(goal[0]*2).toFixed(3));document.documentElement.style.setProperty('--my',(-goal[1]*2).toFixed(3))},{passive:true});
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;

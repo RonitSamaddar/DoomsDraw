@@ -65,18 +65,19 @@ export const HEROES=[
 {"name":"Yelena Belova","type":"Fighter","r":[38,60,2,92,56,74,5],"hint":"Assassin with a vest full of pockets"}
 ];
 export const VILLAINS=[
-{"name":"Vulture","weak":"Fighter","strong":"Tech","r":[79,83,63,77,85,79,10],"clue":"He strips the sky for parts. He never checks who’s already standing in the shadows."},
+{"name":"Vulture","weak":"Fighter","strong":"Tech","r":[79,83,63,77,85,79,10],"clue":"Everything you own, he can sell. Everything you’ve practiced, he can’t."},
 {"name":"Mysterio","weak":"Speedster","strong":"Mystic","r":[74,78,78,76,90,88,14],"clue":"Don’t trust your eyes. Trust whatever your body knew first."},
 {"name":"Killmonger","weak":"Mystic","strong":"Fighter","r":[81,81,67,89,81,83,34],"clue":"Every fighter he’s beaten left a mark on his skin. He can’t scar over what he can’t touch."},
-{"name":"Red Skull","weak":"Brute","strong":"Mystic","r":[86,82,84,84,88,88,40],"clue":"He’s sure he’s the finest thing a laboratory ever made. He hasn’t met the accidents."},
-{"name":"Ronan","weak":"Tech","strong":"Brute","r":[96,84,82,92,84,84,66],"clue":"His law reaches across empires. He laughs at anything bolted together in a garage."},
+{"name":"Red Skull","weak":"Brute","strong":"Mystic","r":[86,82,84,84,88,88,40],"clue":"He can explain any miracle you bring him. He has no theory for a very bad temper."},
+{"name":"Ronan","weak":"Tech","strong":"Brute","r":[96,84,82,92,84,84,66],"clue":"Giants have knelt for his verdict. He never asked what the tinkerers were building."},
 {"name":"Ultron","weak":"Mystic","strong":"Tech","r":[90,88,72,84,96,94,76],"clue":"He’s read everything ever uploaded. Some things were never written down."},
 {"name":"High Evolutionary","weak":"Speedster","strong":"Brute","r":[86,82,78,80,94,96,80],"clue":"He perfects every living thing in his reach. He can’t bear what’s out of it."},
-{"name":"Gorr","weak":"Fighter","strong":"Speedster","r":[93,95,96,96,79,85,76],"clue":"He carries a blade for every name that was ever prayed to."},
+{"name":"Gorr","weak":"Fighter","strong":"Speedster","r":[93,95,96,96,79,85,76],"clue":"Every god who fled him died tired. None had ever been taught to stand their ground."},
 {"name":"Hela","weak":"Tech","strong":"Fighter","r":[92,86,92,94,72,82,90],"clue":"She remembers every old war. She slept through all the new ones."},
-{"name":"Dormammu","weak":"Mystic","strong":"Brute","r":[96,94,96,90,90,96,95],"clue":"Force means nothing where he lives. An endless argument might."},
-{"name":"Kang","weak":"Speedster","strong":"Tech","r":[88,92,84,94,96,96,70],"clue":"He’s planned for the next thousand years. He’s less ready for the next five seconds."},
-{"name":"Thanos","weak":"Brute","strong":"Fighter","r":[96,83,91,93,85,91,96],"clue":"Armies never worried him. He still listens for thunder."}
+{"name":"Dormammu","weak":"Mystic","strong":"Brute","r":[96,94,96,91,90,96,95],"clue":"Force means nothing where he lives. An endless argument might."},
+{"name":"Kang","weak":"Speedster","strong":"Tech","r":[88,92,82,94,96,96,70],"clue":"He’s planned for the next thousand years. He’s less ready for the next five seconds."},
+{"name":"Thanos","weak":"Brute","strong":"Fighter","r":[96,83,91,93,86,91,96],"clue":"Armies never worried him. He still listens for thunder."},
+{"name":"Doctor Doom","weak":"Fighter","strong":"Mystic","r":[86,80,95,82,96,96,88],"clue":"He’s read every spell you could bring. Nobody has dared teach him about bruises."}
 ];
 export const LINES={
  "Strength": {

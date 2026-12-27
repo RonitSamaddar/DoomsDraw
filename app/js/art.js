@@ -1,11 +1,11 @@
-// All artwork is original, abstract and generated. A hero's print depends on a hash of the name and nothing else.
-import {HEROES,TRAITS} from './data.js';
+// Characters have a drawn picture each, in cards/. The fighter is cut from abstract prints that depend on a hash of the hero's name and nothing else.
+import {HEROES,VILLAINS} from './data.js';
 import {rng,hash} from './rules.js';
-const INKS=[['#FFF1D0','#F0402E','#170C1B'],['#FFF1D0','#5B2166','#FFC629'],['#FFC629','#F0402E','#5B2166'],['#A9DDCB','#5B2166','#170C1B'],['#FFF1D0','#12857F','#F0402E'],['#FFB3A1','#5B2166','#FFF1D0'],['#12857F','#FFC629','#170C1B'],['#F0402E','#FFF1D0','#170C1B']];
+const INKS=[['#F6EBDD','#A9CDE8','#12131F'],['#F6EBDD','#70343C','#F4B73F'],['#F4B73F','#A9CDE8','#70343C'],['#D8C1B8','#70343C','#12131F'],['#F6EBDD','#161B30','#A9CDE8'],['#F5CE86','#70343C','#F6EBDD'],['#161B30','#F4B73F','#12131F'],['#A9CDE8','#F6EBDD','#12131F']];
 const f=n=>n.toFixed(1),pt=(cx,cy,r,a)=>f(cx+Math.cos(a)*r)+' '+f(cy+Math.sin(a)*r);
 const TAU=Math.PI*2,cache={};
-export function initials(n){const w=n.replace(/^The /,'').replace(/[’'.]/g,'').split(/[\s-]+/);
-  if(n==='M’Baku')return'MB';return(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase()}
+const pic=(n,c)=>`<img class="${c}" src="cards/${n.toLowerCase().replace(/[’'.]/g,'').replace(/[^a-z0-9]+/g,'-')}.svg" alt="" draggable="false">`;
+export const heroPic=id=>pic(HEROES[id].name,'art'),villainPic=vi=>pic(VILLAINS[vi].name,'vpic');
 export function print(id){
   if(cache[id])return cache[id];
   const name=HEROES[id].name,r=rng('ink:'+name),[p,a,b]=INKS[hash('pal:'+name)%INKS.length],fam=hash('fam:'+name)%10;
@@ -26,7 +26,6 @@ export function print(id){
   if(fam===9)for(let i=0;i<9;i++){const R=3+r()*11,q=off+i*.7,D=26+i*7;o+=`<circle cx="${f(cx+Math.cos(q)*D)}" cy="${f(cy+Math.sin(q)*D)}" r="${f(R)}" fill="${i%3?b:p}" stroke="${b}" stroke-width="1.6"/>`}
   return cache[id]={svg:o,paper:p,a,b};
 }
-export const cardArt=id=>`<svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${print(id).svg}</svg>`;
 
 // The fighter: seven cut-paper pieces, one per trait. [outline, bounding box x,y,size, shadow, pivot]
 const star=(()=>{let d='';for(let i=0;i<30;i++){const R=i%2?86+(i*37%17):124+(i*53%26);d+=(i?'L':'M')+pt(120,138,R,i/30*TAU-.2)}return d+'Z'})();
