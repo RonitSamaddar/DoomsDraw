@@ -1,5 +1,5 @@
 // One storage key, one atomic write per action. Every action starts from what is on disk,
-// so a second tab can never replay a reroll or a Daily.
+// so a second tab can never replay a reroll.
 import * as E from './engine.js';
 const KEY='doomsdraw.save';
 let mem=E.fresh();export let blocked=false,notice='';
@@ -7,7 +7,7 @@ function read(){
   if(blocked)return mem;
   let raw;try{raw=localStorage.getItem(KEY)}catch{blocked=true;return mem}
   if(!raw)return E.fresh();
-  try{const s=JSON.parse(raw);if(E.valid(s))return s}catch{}
+  try{const s=JSON.parse(raw);if(E.valid(s))return E.retire(s)}catch{}
   notice='Your saved game came from another version and couldn’t be opened, so it was cleared.';
   try{localStorage.removeItem(KEY)}catch{}
   return E.fresh();

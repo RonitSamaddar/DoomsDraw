@@ -1,7 +1,7 @@
 // Plays one full game per mode at phone and desktop size, motion on, and logs each game.
 import {launch} from './lib.mjs';import {serve} from './serve.mjs';import {HEROES,TRAITS} from '../app/js/data.js';import {P80} from './sim.mjs';import fs from 'node:fs';
 fs.mkdirSync('docs',{recursive:true});const out=process.argv[2],s=await serve('app',4210),b=await launch(),log=[];
-await Promise.all([['phone',390,844],['desktop',1280,800]].flatMap(([n,w,h])=>['solo','gauntlet','daily'].map(async m=>{
+await Promise.all([['phone',390,844],['desktop',1280,800]].flatMap(([n,w,h])=>['solo','gauntlet'].map(async m=>{
   const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block'}),p=await c.newPage(),err=[];p.on('pageerror',e=>err.push(e.message));p.on('console',x=>x.type()==='error'&&err.push(x.text()));
   await p.goto('http://localhost:4210/');await p.click(`[data-v=${m}]`);const L=[`## ${m}, ${n}`];let fights=0,upShot=0;
   const choose=async()=>{const names=await p.locator('.card>b').allTextContents(),ups=await p.locator('[data-do=keep]').count(),slots=await p.$$eval('.slot',e=>e.map(x=>[+x.dataset.v,x.classList.contains('has'),x.querySelector('span').textContent]));let B=[-99];

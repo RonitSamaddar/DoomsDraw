@@ -79,6 +79,24 @@ export const VILLAINS=[
 {"name":"Thanos","weak":"Brute","strong":"Fighter","r":[96,83,91,93,86,91,96],"clue":"Armies never worried him. He still listens for thunder."},
 {"name":"Doctor Doom","weak":"Fighter","strong":"Mystic","r":[86,80,95,82,96,96,88],"clue":"He’s read every spell you could bring. Nobody has dared teach him about bruises."}
 ];
+// Second version of each villain: same villain, another weak type and clue.
+export const ALT=[
+{"weak":"Brute","strong":"Tech","r":[79,83,63,77,85,79,10],"clue":"He picks apart anything with a battery. Some things won’t come apart."},
+{"weak":"Tech","strong":"Mystic","r":[75,79,79,79,90,89,16],"clue":"Wonders don’t impress him, he fakes them daily. He hates it when someone checks the wiring."},
+{"weak":"Brute","strong":"Fighter","r":[81,81,67,89,81,83,34],"clue":"He knows the counter to every stance and every blade. There’s no counter to a landslide."},
+{"weak":"Fighter","strong":"Mystic","r":[86,82,84,84,88,88,40],"clue":"He has opened every holy relic without blinking. A good right hook still makes him blink."},
+{"weak":"Mystic","strong":"Brute","r":[96,85,83,93,85,85,66],"clue":"His hammer ends any argument about size. It can’t find the thing that’s whispering."},
+{"weak":"Fighter","strong":"Tech","r":[90,87,72,83,96,93,76],"clue":"Any machine you send, he’ll be wearing by morning. He can’t download ten thousand hours of practice."},
+{"weak":"Mystic","strong":"Brute","r":[86,82,78,80,94,96,80],"clue":"He has bred bigger beasts than yours. He won’t believe in what his microscope can’t find."},
+{"weak":"Mystic","strong":"Speedster","r":[94,95,96,96,80,86,76],"clue":"Nobody has ever outrun his shadows. A few people knew the words to send them home."},
+{"weak":"Speedster","strong":"Fighter","r":[95,90,95,96,76,86,90],"clue":"She trained better champions than yours. Her blades only find people who stand still."},
+{"weak":"Speedster","strong":"Brute","r":[92,90,92,87,86,92,95],"clue":"Nothing heavy has ever left a dent in the dark. The dark has never had to catch anything."},
+{"weak":"Mystic","strong":"Tech","r":[87,91,81,93,95,95,70],"clue":"Your best invention is an antique where he comes from. The oldest tricks never made it into his books."},
+{"weak":"Tech","strong":"Fighter","r":[95,82,89,92,84,90,96],"clue":"The best warriors alive are a morning’s work to him. He never asks what’s going on in the garage."},
+{"weak":"Brute","strong":"Mystic","r":[90,84,96,87,96,96,89],"clue":"He can undo any curse before breakfast. His castle was never built to be leaned on."}
+];
+// 0-12 are the first versions, 13-25 the second versions of the same villains
+export const FOES=[...VILLAINS,...ALT.map((a,i)=>({...VILLAINS[i],...a}))];
 export const LINES={
  "Strength": {
   "good": "With {n}’s strength, your fighter throws {v} through three buildings.",

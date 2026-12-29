@@ -21,13 +21,12 @@ Inspired by the "build a Marvel character" filters on TikTok.
 3. Fill all 7 traits: Strength, Speed, Magic, Combat, Tech, Intelligence and Power. Every choice is final, and you get 1 reroll.
 4. Watch the battle. Win at least 4 of the 7 traits to beat the villain.
 
-Every character has a hidden rating from 0 to 100 in each trait. Luck decides which characters you are offered, never the fight: the same fighter always gets the same result against the same villain.
+Every character has a hidden rating from 0 to 100 in each trait. Luck decides which characters you are offered, never the fight: the same fighter always gets the same result against the same version of a villain. Every villain has two versions with different clues and weaknesses, so read the clue each time.
 
 | Mode | What it is |
 | --- | --- |
 | Solo | One draft against a random villain |
 | Gauntlet | Thirteen villains in a row. Upgrade your fighter between fights. One loss ends the run |
-| Daily | The same villain and draws for everyone that day. One try |
 
 ## Put it on your phone
 

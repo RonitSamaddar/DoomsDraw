@@ -31,14 +31,12 @@ button:active:not(:disabled){transform:translateY(2px)}
 .fighter{width:100%;height:100%;overflow:visible;display:block}
 .tag{position:absolute;left:12px;bottom:9%;background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);padding:7px 12px;font-weight:700;font-size:1.05rem;max-width:11.5em;line-height:1.2;transform:rotate(-2deg)}
 .desk{display:grid;gap:14px;margin-top:4px}
-.modes{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.modes{display:grid;gap:10px}
 .mode{display:flex;flex-direction:column;gap:6px}
-.m-solo{grid-column:1/-1}
 .mode>button:first-child{flex:1;text-align:left;padding:14px 16px;min-height:92px;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;gap:5px;border:3px solid var(--ink)}
 .mode b{font:400 1.9rem/1 Anton,sans-serif}.mode em{font-style:normal;display:block;font:700 1.05rem/1.1 BarlowC,sans-serif}
 .mode>button>span:not(.pips){font-size:.98rem;line-height:1.25}
 .m-solo>button:first-child{background:var(--hot);color:var(--ink)}.m-solo b{font-size:2.7rem}
-.m-daily>button:first-child{background:var(--plum);color:var(--paper)}
 .pips{display:flex;gap:3px;margin-top:auto}.pips i{height:10px;flex:1;border:1.5px solid var(--ink);transform:skewX(-14deg)}.pips .was{background:#F5CE86}.pips .on{background:var(--deep)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel);color:var(--paper);padding:12px 4px}
 .stats div{text-align:center;display:flex;flex-direction:column}.stats dd{font:400 1.7rem/1.1 Anton,sans-serif;color:#F4B73F}.stats small{font-size:.6em}.stats dt{font-size:.86rem;order:2;line-height:1.15}
@@ -122,7 +120,7 @@ details>div{padding:0 14px 14px;display:grid;gap:10px;max-width:66ch}
 .sum{display:grid;grid-template-columns:auto auto 1fr;gap:22px;align-items:end;padding:14px 0 12px}.sum div{display:flex;flex-direction:column}.sum b{font:400 2.7rem/1 Anton,sans-serif}
 .sq{align-items:flex-end}.chips{display:flex;gap:3px;margin-bottom:7px}.chips i{width:17px;height:24px;border:2px solid var(--on);background:var(--tie);transform:skewX(-10deg)}.chips .won{background:var(--hot)}.chips .lost{background:var(--ink)}
 @media(prefers-color-scheme:dark){.chips i{border-color:var(--paper)}}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts .big,.wait-day{grid-column:1/-1}.wait-day,.run{font-weight:700;padding:4px 0}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts .big{grid-column:1/-1}.run{font-weight:700;padding:4px 0}
 .story{margin:16px 0;display:grid;gap:7px;counter-reset:s}
 .story p{background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);padding:8px 12px;font-size:1.06rem;line-height:1.32;max-width:34em}
 .story p:nth-child(even){justify-self:end;margin-left:26px}.story p:nth-child(odd){margin-right:26px}.story p:last-child{background:var(--panel);color:#F4B73F;font-weight:700}
@@ -139,7 +137,7 @@ details>div{padding:0 14px 14px;display:grid;gap:10px;max-width:66ch}
 /* narrow and short phones */
 @media(max-width:350px){.card b{font-size:.98rem}.card .hint{font-size:.78rem}.bench{grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr);gap:5px}.slot{padding-inline:5px}.slot.lit{padding-inline:4px}.sum{gap:14px}.chips i{width:14px}}
 @media(max-height:740px) and (max-width:700px){.villain{min-height:146px}.card .pic{aspect-ratio:1.6}.fig{height:194px}.stage{height:220px}.row{min-height:38px}.tally{padding:6px 0}}
-@media(min-width:620px){.villain h1{font-size:min(calc(62vw/var(--len)),5rem)}.card .hint{font-size:.98rem}.card b{font-size:1.3rem}.slot span{font-size:.95rem}.slot b{font-size:1.2rem}.fig{height:290px}.slot{min-height:62px;padding-inline:12px}.cover .hero{translate:-20% 0}.modes{grid-template-columns:1.4fr 1fr 1fr}.m-solo{grid-column:auto}.stamp{width:150px;height:150px;right:30px}.stamp b{font-size:5rem}}
+@media(min-width:620px){.villain h1{font-size:min(calc(62vw/var(--len)),5rem)}.card .hint{font-size:.98rem}.card b{font-size:1.3rem}.slot span{font-size:.95rem}.slot b{font-size:1.2rem}.fig{height:290px}.slot{min-height:62px;padding-inline:12px}.cover .hero{translate:-20% 0}.modes{grid-template-columns:1.4fr 1fr}.stamp{width:150px;height:150px;right:30px}.stamp b{font-size:5rem}}
 /* desktop spread: left page is the villain, right page is the desk */
 @media(min-width:960px){
  .screen{padding-inline:24px}

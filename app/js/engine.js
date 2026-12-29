@@ -1,9 +1,11 @@
 // Game state machine. Pure: takes a save and returns nothing but changes to it. Tested in Node without a browser.
-import {deck,upgradeDeck,pickVillain,battle} from './rules.js';import {VILLAINS} from './data.js';
+import {deck,upgradeDeck,rng,battle} from './rules.js';import {VILLAINS} from './data.js';
 const LAST=VILLAINS.length-1;
+// which version of the villain this game faces, as a place in FOES. Games from before there were two keep the first.
+export const foe=(g,vi=g.vi)=>g.two&&rng(`version:${g.seed}:${vi}`)()<.5?vi+VILLAINS.length:vi;
 export const SAVE_V=1;
 export const fresh=()=>({v:SAVE_V,rev:0,screen:'home',stats:{wins:0,battles:0,best:0,bestRun:0},daily:{},games:{}});
-export const done=g=>!!g&&g.phase==='result'&&(g.mode!=='gauntlet'||!battle(g.picks,g.vi,g.wins).win||g.vi===LAST);
+export const done=g=>!!g&&g.phase==='result'&&(g.mode!=='gauntlet'||!battle(g.picks,foe(g),g.wins).win||g.vi===LAST);
 export const unfinished=g=>!!g&&!done(g);
 export function hand(g){
   if(g.phase==='draft')return deck(g.seed).slice(g.at,g.at+3);
@@ -11,32 +13,30 @@ export function hand(g){
   return[];
 }
 export const token=g=>g?[g.id,g.phase,g.vi,g.at,g.up,g.picks.filter(x=>x!==null).length].join('/'):'';
-const make=(mode,seed,extra)=>({id:mode+':'+seed,mode,seed,phase:'draft',vi:mode==='gauntlet'?0:pickVillain(seed),wins:0,at:0,up:0,picks:Array(7).fill(null),sel:null,reroll:1,shown:0,...extra});
+const make=(mode,seed,extra)=>({id:mode+':'+seed,mode,seed,phase:'draft',vi:0,two:1,wins:0,at:0,up:0,picks:Array(7).fill(null),sel:null,reroll:1,shown:0,...extra});
 
-// until the first win, Solo draws from the four easiest villains
-const gentle=(s,mode,seed)=>mode==='solo'&&!s.stats.wins?{vi:pickVillain(seed)%4}:{};
-export function open(s,mode,today,seed){            // continue if possible, otherwise start
+// Solo never repeats the last three villains. Until the first win it draws from the four easiest.
+function solo(s,mode,seed){if(mode!=='solo')return{};const old=s.recent||(s.games.solo?[s.games.solo.vi]:[]),pool=VILLAINS.map((_,i)=>i).slice(0,s.stats.wins?undefined:4).filter(i=>!old.includes(i)),vi=pool[Math.floor(rng('villain:'+seed)()*pool.length)];s.recent=[...old,vi].slice(-3);return{vi}}
+export function open(s,mode,seed){            // continue if possible, otherwise start
   const g=s.games[mode];
-  if(mode==='daily'){if(!g||g.date!==today){s.games.daily=make('daily','daily:'+today,{date:today});s.daily[today]={opened:true}}}
-  else if(!unfinished(g))s.games[mode]=make(mode,seed,gentle(s,mode,seed));
+  if(!unfinished(g))s.games[mode]=make(mode,seed,solo(s,mode,seed));
   s.screen=mode;
 }
-export function startNew(s,mode,seed){if(mode==='daily')return;if(mode==='solo'&&s.games.solo&&s.games.solo.phase==='draft')s.stats.streak=0;s.games[mode]=make(mode,seed,gentle(s,mode,seed));s.screen=mode}
+export function startNew(s,mode,seed){if(mode==='solo'&&s.games.solo&&s.games.solo.phase==='draft')s.stats.streak=0;s.games[mode]=make(mode,seed,solo(s,mode,seed));s.screen=mode}
 // hands the player picked from, for the best possible result
 export const hands=g=>g.seen?.length===7?g.seen.map(a=>deck(g.seed).slice(a,a+3)):null;
-// Dailies finished on days in a row, ending today or yesterday
-export function dailyStreak(s,today){const day=(k,d)=>{const[y,m,a]=k.split('-').map(Number),x=new Date(Date.UTC(y,m-1,a+d));return x.toISOString().slice(0,10)};let k=s.daily[today]?.grade?today:day(today,-1),n=0;while(s.daily[k]?.grade){n++;k=day(k,-1)}return n}
-export function exit(s){const g=s.games[s.screen];if(g&&g.mode!=='daily'&&done(g))delete s.games[s.screen];s.screen='home'}
+// Saves from when the game had a Daily: put its game away and keep the results in s.daily, in case the mode returns.
+export function retire(s){delete s.games.daily;if(s.screen==='daily')s.screen='home';return s}
+export function exit(s){const g=s.games[s.screen];if(g&&done(g))delete s.games[s.screen];s.screen='home'}
 export function select(s,g,h){if(!hand(g).includes(h))return;g.sel=g.sel===h?null:h}
 export function reroll(s,g){if(g.phase!=='draft'||!g.reroll)return;g.reroll=0;g.at+=3;g.sel=null}
 function begin(s,g){                                 // counted here, in the same write that ends the draft
   g.phase='battle';g.shown=0;g.sel=null;
-  const b=battle(g.picks,g.vi,g.wins),t=s.stats;
+  const b=battle(g.picks,foe(g),g.wins),t=s.stats;
   if(g.mode==='gauntlet')(g.log??=[]).push({vi:g.vi,picks:g.picks.slice()});
   t.battles++;if(b.win)t.wins++;t.best=Math.max(t.best,b.score);
   if(g.mode==='solo'){g.was=t.streak||0;t.streak=b.win?g.was+1:0;t.bestStreak=Math.max(t.bestStreak||0,t.streak);g.streak=t.streak}
   if(g.mode==='gauntlet'&&b.win)t.bestRun=Math.max(t.bestRun,g.wins+1);
-  if(g.mode==='daily')s.daily[g.date]={vi:g.vi,won:b.won,win:b.win,score:b.score,grade:b.grade};
 }
 export function place(s,g,t){
   if(g.sel===null)return;
@@ -54,5 +54,5 @@ export function next(s,g){                           // gauntlet only
 }
 export function valid(s){
   const okG=g=>g&&typeof g.seed==='string'&&['draft','upgrade','battle','result'].includes(g.phase)&&g.vi>=0&&g.vi<=LAST&&Array.isArray(g.picks)&&g.picks.length===7&&g.picks.every(p=>p===null||(p>=0&&p<60))&&(g.log===undefined||(Array.isArray(g.log)&&g.log.every(f=>f&&f.vi>=0&&f.vi<=LAST&&Array.isArray(f.picks)&&f.picks.length===7&&f.picks.every(p=>p>=0&&p<60))));
-  return!!s&&s.v===SAVE_V&&s.stats&&s.games&&s.daily&&typeof s.screen==='string'&&Object.values(s.games).every(okG)&&(s.screen==='home'||!!s.games[s.screen]);
+  return!!s&&s.v===SAVE_V&&s.stats&&s.games&&s.daily&&(s.recent===undefined||(Array.isArray(s.recent)&&s.recent.every(i=>i>=0&&i<=LAST)))&&typeof s.screen==='string'&&Object.values(s.games).every(okG)&&(s.screen==='home'||!!s.games[s.screen]);
 }

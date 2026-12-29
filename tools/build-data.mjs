@@ -5,16 +5,17 @@ export function parse(md){
   const sec=(h)=>{const i=md.indexOf('\n'+h+'\n');if(i<0)throw Error(h);const lvl=h.match(/^#+/)[0].length;const rest=md.slice(i+h.length+2);
     const m=rest.search(new RegExp('^#{1,'+lvl+'} ','m'));return m<0?rest:rest.slice(0,m)};
   const rows=t=>t.split('\n').filter(l=>/^\|/.test(l)&&!/^\| ?---/.test(l)).map(l=>l.slice(1,-1).split('|').map(c=>c.trim()));
-  const vr=rows(sec('## Villains'));const clues={};
-  const cut=vr.findIndex(r=>r[1]==='Clue');vr.slice(cut+1).forEach(r=>clues[r[0]]=r[1]);
-  const villains=vr.slice(1,cut).map(r=>({name:r[0],weak:r[1],strong:r[2],r:r.slice(3).map(Number),clue:clues[r[0]]}));
+  const[one,two]=sec('## Villains').split('### Second versions');
+  const table=t=>{const vr=rows(t),clues={},cut=vr.findIndex(r=>/clue$/i.test(r[1]));vr.slice(cut+1).forEach(r=>clues[r[0]]=r[1]);
+    return vr.slice(1,cut).map(r=>({name:r[0],weak:r[1],strong:r[2],r:r.slice(3).map(Number),clue:clues[r[0]]}))};
+  const villains=table(one),alt=table(two).map(({name,...a},i)=>{if(name!==villains[i].name)throw Error('second version '+name);return a});
   const heroes=[];for(const t of ['Brute','Speedster','Mystic','Fighter','Tech'])
     rows(sec('### '+t)).slice(1).forEach(r=>heroes.push({name:r[0],type:t,r:r.slice(1,8).map(Number),hint:r[8]}));
   const st=rows(sec('## Fight stories')).slice(1).map(r=>[r[0],r[1],r[2]]);
-  return {villains,heroes,lines:Object.fromEntries(st.map(r=>[r[0],{good:r[1],bad:r[2]}]))};
+  return {villains,alt,heroes,lines:Object.fromEntries(st.map(r=>[r[0],{good:r[1],bad:r[2]}]))};
 }
 const d=parse(md);
-heroesCheck();function heroesCheck(){if(d.heroes.length!==60||d.villains.length!==13)throw Error('count '+d.heroes.length)}
+heroesCheck();function heroesCheck(){if(d.heroes.length!==60||d.villains.length!==13||d.alt.length!==13)throw Error('count '+d.heroes.length)}
 // Shuffle order in the file by name so file order says nothing about type.
 d.heroes.sort((a,b)=>a.name<b.name?-1:1);
 const j=o=>JSON.stringify(o);
@@ -24,6 +25,10 @@ export const MEANING=['Raw muscle','Movement and reflexes','Spells and sorcery',
 export const TRAIT_TYPE=['Brute','Speedster','Mystic','Fighter','Tech',null,null];
 export const HEROES=[\n${d.heroes.map(j).join(',\n')}\n];
 export const VILLAINS=[\n${d.villains.map(j).join(',\n')}\n];
+// Second version of each villain: same villain, another weak type and clue.
+export const ALT=[\n${d.alt.map(j).join(',\n')}\n];
+// 0-12 are the first versions, 13-25 the second versions of the same villains
+export const FOES=[...VILLAINS,...ALT.map((a,i)=>({...VILLAINS[i],...a}))];
 export const LINES=${JSON.stringify(d.lines,null,1)};
 `);
 console.log('data.js written',d.heroes.length,'heroes',d.villains.length,'villains');
