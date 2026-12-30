@@ -1,6 +1,6 @@
 // Pure rules. No DOM, no storage, no clock. The simulator imports this same file.
 import {TRAITS,TRAIT_TYPE,HEROES,VILLAINS,FOES,LINES} from './data.js';
-export const POWER=6, ROUNDS=7, GROWTH=0.65;
+export const POWER=6, ROUNDS=7, GROWTH=0.35;
 
 export function hash(s){let h=2166136261;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}
   h^=h>>>16;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);return (h^h>>>16)>>>0}
@@ -20,9 +20,9 @@ export function finalValue(hero,trait,villain){
   else if(hero.type===villain.strong){v=base-12;effect=-1}
   return{base,value:clamp(Math.round(v)),effect};
 }
-// Gauntlet growth: +GROWTH per earlier win on every trait but Power, never above 96.
+// Gauntlet growth: +GROWTH per earlier win on every trait but Power, never above 98.
 export function villainRatings(villain,wins=0){const up=Math.round(GROWTH*wins);
-  return villain.r.map((n,i)=>i===POWER?n:Math.min(96,n+up))}
+  return villain.r.map((n,i)=>i===POWER?n:Math.min(98,n+up))}
 export const grade=won=>won>=6?'S':won===5?'A':won===4?'B':won===3?'C':'D';
 
 // vi: a place in FOES. picks: array of 7 hero ids, indexed by trait
