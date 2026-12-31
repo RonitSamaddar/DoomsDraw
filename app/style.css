@@ -198,3 +198,166 @@ main{overflow-x:clip}
 @media(min-width:620px){.row{grid-template-columns:62px minmax(0,1.5fr) 2.5rem minmax(40px,1fr) 2.5rem}.face{width:68px}}
 @media(min-width:620px) and (max-width:959px){.table .villain{min-height:400px}.stage{height:430px}.stage .villain h1{font-size:min(calc(36vw/var(--len)),4rem)}}
 @media(min-width:960px){.table .vpic{object-position:64% 0;-webkit-mask:linear-gradient(#000 58%,#0000 96%);mask:linear-gradient(#000 58%,#0000 96%)}.table .clue{font-size:1.35rem}.stage .villain h1{font-size:min(calc(22vw/var(--len)),4.4rem)}.stage .clue{font-size:1.1rem}.stage .hero{right:-3%;bottom:4%}.stage .vpic,.cover .vpic{left:-74%;width:165%;height:66%}.cover .hero{translate:-34% 0}}
+
+/* ---- phone fit ---- */
+.slot b{font-size:min(1.06rem,4.7vw)}.who b{font-size:min(1.08rem,4.7vw)}
+@media(max-width:619px) and (orientation:portrait){
+ /* name at the top left, clue at the bottom, face in between */
+ .table .villain{justify-content:space-between;padding-top:36px}.table .villain h1{max-width:calc(100% - 128px);font-size:min(calc(84vw/var(--len)),3rem);-webkit-text-stroke-width:6px}
+ .table .vpic{object-position:50% 0}
+ .bench{grid-template-columns:minmax(0,1.16fr) minmax(92px,.9fr) minmax(0,1.16fr)}}
+@media(max-width:619px) and (max-height:740px) and (orientation:portrait){
+ .table .villain{min-height:min(33dvh,228px)}.table .clue{font-size:.93rem;line-height:1.18;padding:5px 9px}
+ .ask{min-height:50px;padding:3px 0}.bench{margin-top:9px;gap:5px}.col{gap:5px}.slot{min-height:44px;padding-block:2px}.slot.lit{padding-block:1px}.fig{height:178px}
+ .card .pic{aspect-ratio:1.7}.card .hint{padding-bottom:5px;line-height:1.13}.table .based{padding-top:10px}
+ .cover{height:min(118vw,55dvh);min-height:280px}.stamp{width:88px;height:88px}.stamp b{font-size:3rem}.sum{padding:10px 0 9px}.lesson{padding:8px 11px;line-height:1.25}}
+@media(max-width:619px) and (max-height:600px) and (orientation:portrait){.table .villain{min-height:172px}.card .pic{aspect-ratio:2}.fig{height:170px}.card b{padding-top:4px}.ask{min-height:47px}.ask h2{font-size:1.12rem}}
+/* ---- phone held sideways ---- */
+@media(orientation:landscape) and (max-height:500px){
+ .screen{padding-inline:12px}.table,.fight,.result,.home{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-rows:auto;column-gap:14px;min-height:100dvh;align-items:start;padding-bottom:0}
+ .table .play,.fight .play,.result .play{align-self:start}
+ .table>.bar,.fight>.bar{position:absolute;z-index:3;left:12px;right:auto;top:0;width:calc(40% - 12px);grid-column:auto}
+ .table>.bar span,.fight>.bar span{color:var(--paper);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+ .vwrap,.stage,.cover,.poster{position:sticky;top:0;height:100dvh;min-height:0;max-height:none;margin:0 0 0 -12px}
+ .table .villain,.fight .villain{min-height:0;height:100%;border-width:0 3px 0 0}.table .villain{justify-content:space-between;padding-top:50px}
+ .villain h1,.table .villain h1,.stage .villain h1{font-size:min(calc(30vw/var(--len)),2.6rem);max-width:none}.table .clue,.stage .clue{font-size:.9rem;line-height:1.18;padding:5px 8px}
+ .table .vpic{object-position:50% 0}.stage .hero{height:74%;right:-4%}
+ .ask{min-height:46px;padding:1px 0}.ask h2{font-size:1.12rem}.hand{gap:7px}.card .pic{aspect-ratio:2.5}.card b{font-size:1rem;padding-top:3px}.card .hint{font-size:.8rem;line-height:1.12;padding-bottom:4px}
+ .bench{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}.bench .col{display:contents}.fig,.table .based{display:none}.slot{min-height:44px;padding:2px 6px}.slot.lit{padding:1px 5px}.slot b{font-size:1rem}.slot span{font-size:.8rem}
+ .tally{padding:2px 0}.tally b{font-size:1.7rem}.row{min-height:33px;padding-block:1px;grid-template-columns:46px minmax(0,1.5fr) 2.3rem minmax(34px,1fr) 2.3rem}.face{width:52px;margin-block:-1px}.fight .rows .who{flex-direction:row;gap:7px;align-items:baseline}.fight .big{min-height:44px;margin-top:6px}.fight .based{display:none}
+ .cover .villain{border-width:0 3px 0 0}.mast span{font-size:min(7.8vw,4rem)}.head h1{font-size:2.6rem}.stamp{width:84px;height:84px;top:78px}.stamp b{font-size:2.7rem}.cover .hero{height:72%}.sum{padding:8px 0}
+ .poster h1{font-size:min(12.5vw,27dvh)}.pf{height:60%;left:70%}.tag{font-size:.9rem;padding:5px 8px}.tag span{font-size:.8rem}.desk{grid-template-columns:minmax(0,1fr);padding:10px 0}.modes{grid-template-columns:1fr 1fr}.modes .mode>button:first-child{padding:10px 12px}.modes,.stats,.note,.tip,.fan{grid-column:auto}}
+@media(max-width:619px) and (max-height:600px) and (orientation:portrait){.stage{height:226px}.tally{padding:3px 0}.tally b{font-size:2rem}.table .villain{min-height:150px}.slot.has,.slot{min-height:44px}.slot span{line-height:1}.based{padding-top:8px}}
+@media(max-width:619px) and (max-height:740px) and (orientation:portrait){.bench{grid-template-columns:minmax(0,1.42fr) minmax(76px,.85fr) minmax(0,1.42fr)}}
+@media(max-width:619px) and (max-height:640px) and (orientation:portrait){.table .villain{padding-top:32px}.table .villain h1{font-size:min(calc(84vw/var(--len)),2.5rem)}}
+
+/* ---- villain entrance ---- */
+.intro{position:fixed;inset:0;z-index:20;overflow:hidden;background:#12131F;animation:in-page .16s both}
+.intro>.vpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;animation:in-pic 3.3s both cubic-bezier(.2,.5,.4,1)}
+.intro::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#12131F 27%,#0000 30%) 0 0/9px 9px;-webkit-mask:linear-gradient(#0000 45%,#000 95%);mask:linear-gradient(#0000 45%,#000 95%)}
+.slab{position:absolute;z-index:2;left:-6%;right:-6%;bottom:17%;padding:16px 10% 20px;background:#5E1B26;border-block:5px solid var(--ink);rotate:-4deg;animation:in-slab .34s .92s both cubic-bezier(.15,1.25,.4,1)}
+.slab span{display:block;font:700 1.15rem/1 BarlowC,sans-serif;color:#F4B73F;margin-bottom:6px}.slab b{display:block;font:400 min(calc(150vw/var(--len)),6.5rem)/.98 Anton,sans-serif;color:var(--paper);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+.intro.go{animation:out-page .3s both cubic-bezier(.6,0,.9,.5);pointer-events:none}
+.intro::before{content:"";position:absolute;inset:0;z-index:1;background:#0A0A12;animation:dawn 1.5s both ease-in;will-change:opacity}@keyframes dawn{0%{opacity:.96}62%{opacity:.62}70%,100%{opacity:0}}
+@keyframes in-page{from{opacity:0}}@keyframes in-pic{from{transform:scale(1.5)}to{transform:scale(1.04)}}@keyframes in-slab{from{transform:translateX(105%)}}@keyframes out-page{to{transform:translateY(-72%);opacity:0}}
+/* ---- the road of thirteen ---- */
+.road{display:flex;gap:3px}.road i{flex:1;aspect-ratio:.6;overflow:hidden;position:relative;border:2px solid var(--ink);transform:skewX(-8deg);background:#5A6078}
+.road .vpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:skewX(8deg) scale(1.35);transform-origin:50% 38%}
+.road .down .vpic{filter:grayscale(1) brightness(.6)}.road .down::after{content:"";position:absolute;inset:0;background:linear-gradient(57deg,#0000 43%,#F4B73F 44% 56%,#0000 57%)}
+.road .next .vpic{filter:brightness(0);opacity:.85}.road .now{border-color:#F4B73F}
+.intro .road{animation:in-page .3s 1.2s both;position:absolute;z-index:2;left:14px;right:14px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:620px;margin:auto}
+.intro .road .last::after{animation:cross .3s 1.6s both cubic-bezier(.3,1.4,.5,1)}.intro .road .now{animation:light .4s 2s both}
+@keyframes cross{from{transform:scale(3.4);opacity:0}}@keyframes light{from{border-color:var(--ink);filter:brightness(0)}}
+.result .road{margin:4px 0 12px}
+/* ---- the hero strikes ---- */
+.ring{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}.strike{position:absolute;left:-4%;right:-4%;top:20%;height:44%;overflow:hidden;clip-path:polygon(0 22%,100% 0,100% 78%,0 100%);background:var(--ink);pointer-events:none;animation:strike .8s both}
+.strike .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;clip-path:polygon(0 25%,100% 3%,100% 75%,0 97%);animation:push .8s both}
+.strike b{position:absolute;left:8%;bottom:20%;font:400 2.1rem/1 Anton,sans-serif;color:var(--paper);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;rotate:-4deg}
+.strike.lost{animation-name:strike-lost}.strike.lost .art{animation:push .8s both,drain .8s both}.fx{z-index:4}
+@keyframes strike{0%{transform:translateX(100%)}18%{transform:translateX(-2%)}24%,72%{transform:none}100%{transform:translateX(-104%)}}
+@keyframes strike-lost{0%{transform:translateX(100%)}18%{transform:translateX(-2%)}24%,56%{transform:none}100%{transform:translate(12%,150%) rotate(9deg)}}
+@keyframes push{from{transform:scale(1.22)}to{transform:scale(1.02)}}@keyframes drain{40%{filter:none}55%,100%{filter:grayscale(1) brightness(.5)}}
+.decide .villain::after{content:"";position:absolute;inset:0;background:var(--paper);animation:flash .5s both;pointer-events:none}@keyframes flash{from{opacity:.5}to{opacity:0}}
+.decide~.play .tally b{animation:slam .4s}
+/* ---- cards turn over ---- */
+.deal .card{animation:turn .6s backwards cubic-bezier(.3,.7,.3,1)}.deal .c1{animation-delay:.07s}.deal .c2{animation-delay:.14s}
+.card::after{content:"";position:absolute;inset:-1px;opacity:0;pointer-events:none;background:radial-gradient(circle at 50% 46%,#F4B73F 0 17%,#12131F 17.5% 21%,#0000 21.5%),repeating-conic-gradient(from 6deg at 50% 46%,#5E1B26 0 10deg,#161B30 10deg 20deg)}
+.deal .card::after{animation:back .6s both;animation-delay:inherit}
+@keyframes turn{0%{transform:translate(30vw,-50px) rotate(20deg) rotateY(180deg);opacity:0}15%{opacity:1}45%{transform:rotateY(180deg)}100%{transform:none}}@keyframes back{0%,63%{opacity:1}64%,100%{opacity:0}}
+/* cards wait for the entrance to leave */.intro-on .deal .card,.intro-on .deal .card::after{animation-name:none}.tossed b,.tossed .hint,.tossed .pic{display:block!important}.tossed .pic{height:46%!important}
+/* ---- your team on the result ---- */
+.sum{gap:16px}.chips{gap:4px}.chips i{width:min(8.6vw,36px);height:min(11.5vw,48px);overflow:hidden;position:relative;border:2.5px solid var(--hot);background:var(--ink)}.chips .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:63% 0;transform:skewX(10deg) scale(1.7);transform-origin:63% 30%}
+.chips .lost{border-color:var(--ink)}.chips .lost .art{filter:grayscale(1) brightness(.5)}.chips .tied{border-color:var(--tie)}
+.enter .chips i{animation:chip .3s backwards}@keyframes chip{from{translate:0 16px;opacity:0}}
+.scraps{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}.scraps i{position:absolute;top:0;border:1.5px solid var(--ink)}
+@media(max-width:619px) and (max-height:740px){.chips i{width:min(8.2vw,34px);height:min(10vw,42px)}.strike b{font-size:1.7rem}}
+@media(orientation:landscape) and (max-height:500px){.slab b{font-size:min(calc(70vw/var(--len)),4rem)}.slab{bottom:15%;padding-block:9px 12px}.intro>.vpic{object-position:50% 4%}.intro .road{display:none}.chips i{width:28px;height:36px}.strike b{font-size:1.4rem}}
+@media(min-width:960px){.slab b{font-size:min(calc(80vw/var(--len)),9rem)}}
+@media(prefers-reduced-motion:reduce){.deal .card::after,.enter .chips i{animation:none!important}}
+/* drawn once, then only moved, so slower phones keep up */
+.intro,.intro>.vpic,.intro::after,.slab,.strike,.strike .art{will-change:transform}.intro-on .deal .card{will-change:transform}
+.sum div:nth-child(2):not(.sq) span{max-width:3.7em;line-height:1.1}@media(max-width:619px){.sum{gap:14px}.chips i{width:min(7.6vw,32px)}}
+
+/* ---- the fighter is alive ---- */
+.stage .fighter .part.full{animation:breathe 2.6s ease-in-out infinite alternate}.stage .fighter [data-part="2"]{animation-delay:-.5s}.stage .fighter [data-part="3"],.stage .fighter [data-part="4"]{animation-delay:-1.1s}.stage .fighter [data-part="5"]{animation-delay:-1.6s}.stage .fighter [data-part="1"]{animation:none}
+@keyframes breathe{from{translate:0 1.6px}to{translate:0 -2.6px}}
+.stage .hero.lunge{animation:lunge .55s cubic-bezier(.2,.9,.3,1)}.stage .hero.reel{animation:reel .6s cubic-bezier(.2,.9,.3,1)}
+@keyframes lunge{30%{transform:translate(-26%,-2%) rotate(-7deg) scale(1.05)}}@keyframes reel{25%{transform:translate(9%,2%) rotate(9deg)}60%{transform:translate(3%,0) rotate(-2deg)}}
+/* ---- the villain closes in as the draft goes on ---- */
+.table .vpic{transform:scale(var(--near,1));transform-origin:50% 34%}
+/* ---- the finish ---- */
+.shard{will-change:transform}.villain>.crack{position:absolute;animation:crack .34s .78s both;pointer-events:none}.crack svg{width:100%;height:100%}.crack path{fill:none;stroke:#F6EBDD;stroke-width:5;vector-effect:non-scaling-stroke;stroke-dasharray:160;animation:draw .24s .78s both}@keyframes draw{from{stroke-dashoffset:160}}@keyframes crack{0%,99%{opacity:1}100%{opacity:0}}.over{overflow:hidden}
+.over .hero.reel,.over .hero.lunge{animation-duration:.5s}
+/* ---- a closer look at a card ---- */
+.card,.card img{-webkit-touch-callout:none}
+.look{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#0A0A12CC;animation:in-page .12s}.look>div{width:min(84vw,62dvh,520px);background:var(--paper);color:var(--ink);border:5px solid var(--ink);rotate:-2deg;box-shadow:10px 12px 0 var(--ink);animation:look .24s cubic-bezier(.2,1.3,.4,1)}
+.look .art{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-bottom:5px solid var(--ink)}.look b{display:block;font:400 2.2rem/1 Anton,sans-serif;padding:12px 14px 4px}.look span{display:block;padding:0 14px 14px;font-size:1.1rem}@keyframes look{from{transform:scale(.6) rotate(6deg)}}
+.held{font-size:.92rem;text-align:center;margin-top:8px}
+.acts.three{grid-template-columns:repeat(3,1fr)}.acts.three button{padding:0 6px}
+@media(prefers-reduced-motion:reduce){.stage .fighter .part.full,.stage .hero.lunge,.stage .hero.reel{animation:none!important}}
+
+/* ---- face-off before a fight ---- */
+.vs{position:fixed;inset:0;z-index:20;overflow:hidden;background:#12131F}
+.vs-them,.vs-you{position:absolute;inset:0;will-change:transform}
+.vs-them{clip-path:polygon(0 0,100% 0,100% 37%,0 59%);animation:vs-l .42s both cubic-bezier(.2,.9,.2,1)}.vs-you{clip-path:polygon(0 60.2%,100% 38.2%,100% 100%,0 100%);background:radial-gradient(circle,#A9CDE855 22%,#0000 25%) 0 0/12px 12px,#5E1B26;animation:vs-r .42s .1s both cubic-bezier(.2,.9,.2,1)}
+.vs-them>div{position:absolute;inset:0 0 40%;animation:vs-in 2.2s both linear}.vs-them .vpic{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.vs-you>div{position:absolute;right:0;bottom:-7%;height:62%;aspect-ratio:262/340;filter:drop-shadow(-8px 7px 0 #12131Fcc);animation:vs-in 2.2s both linear}.vs-you svg{width:100%;height:100%;overflow:visible}
+@keyframes vs-l{from{transform:translateX(-102%)}}@keyframes vs-r{from{transform:translateX(102%)}}@keyframes vs-in{from{scale:1}to{scale:1.07}}
+.vs>div>b{position:absolute;font:400 min(calc(96vw/var(--len,8)),4.6rem)/.98 Anton,sans-serif;color:var(--paper);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;rotate:-4deg}
+.vs-them>b{left:16px;top:calc(14px + env(safe-area-inset-top))}.vs-you>b{left:16px;bottom:calc(26px + env(safe-area-inset-bottom));font-size:min(11vw,4.2rem);max-width:3.6em}
+.vs-mark{position:absolute;left:21%;top:56%;width:132px;height:132px;margin:-66px;display:grid;place-items:center;animation:vs-mark .3s .42s both cubic-bezier(.3,1.5,.5,1)}.vs-mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.vs-mark path{fill:#F4B73F;stroke:var(--ink);stroke-width:4}.vs-mark b{position:relative;font:400 3.6rem/1 Anton,sans-serif;color:var(--ink);rotate:-8deg}
+@keyframes vs-mark{from{transform:scale(2.6);opacity:0}}
+.vs.go{pointer-events:none}.vs.go .vs-them{animation:vs-l .28s both reverse cubic-bezier(.6,0,.9,.5)}.vs.go .vs-you{animation:vs-r .28s both reverse cubic-bezier(.6,0,.9,.5)}.vs.go .vs-mark{animation:none;opacity:0}.vs.go{background:none}
+@media(min-width:700px),(orientation:landscape) and (max-height:500px){.vs-them{clip-path:polygon(0 0,59% 0,43% 100%,0 100%)}.vs-you{clip-path:polygon(60% 0,100% 0,100% 100%,44% 100%)}.vs-them>div{inset:0 41% 0 0}.vs-you>div{height:86%;right:4%}.vs>div>b{font-size:min(calc(46vw/var(--len,8)),6.4rem)}.vs-you>b{left:auto;right:28px;bottom:22px;font-size:min(6vw,4.6rem);max-width:none}.vs-mark{left:47%;top:77%}}
+/* ---- momentum: whoever leads takes over the picture ---- */
+.stage{--lead:0}.stage .hero{scale:calc(1 + var(--lead)*.028);transform-origin:70% 100%;transition:scale .5s cubic-bezier(.2,.9,.3,1)}.stage .villain>.vpic{scale:calc(1 - var(--lead)*.03);transform-origin:45% 30%;transition:scale .5s cubic-bezier(.2,.9,.3,1)}
+.stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(100deg,#0A0A12 12%,#0A0A1200 78%);opacity:calc(var(--lead)*.13);transition:opacity .5s}
+.stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(280deg,#0A0A12 8%,#0A0A1200 72%);opacity:calc(var(--lead)*-.13);transition:opacity .5s}.stage .hero{z-index:2}.stage .villain>.crack,.shard{z-index:1}
+/* ---- the last trait ---- */
+.last::before,.last::after{opacity:0}.last .villain::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 60% 50%,#0A0A1255 10%,#0A0A12F2 85%);animation:in-page .5s both}
+.last .hero,.last .villain>.vpic{animation:heart .8s .15s 3 both}@keyframes heart{0%{transform:none}14%{transform:scale(1.045)}30%{transform:none}42%{transform:scale(1.02)}60%,100%{transform:none}}
+.last .villain h1,.last .villain .clue{opacity:0}.last-word{position:absolute;z-index:5;left:12px;bottom:16px;max-width:60%;animation:slam .34s both cubic-bezier(.2,1.3,.4,1)}.last-word span{display:block;width:max-content;font:700 1.05rem/1 BarlowC,sans-serif;background:var(--paper);color:var(--ink);border:3px solid var(--ink);padding:5px 9px}.last-word b{display:block;font:400 min(13vw,4rem)/1 Anton,sans-serif;color:#F4B73F;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;margin-top:4px}
+/* ---- ink sweeps off a new page ---- */
+.ink{position:fixed;inset:-4% -30%;z-index:19;pointer-events:none;background:#12131F;clip-path:polygon(0 0,92% 0,88% 9%,95% 17%,86% 28%,93% 38%,84% 49%,91% 60%,83% 70%,90% 81%,82% 90%,87% 100%,0 100%);animation:ink .52s both cubic-bezier(.55,0,.7,1);will-change:transform}@keyframes ink{12%{transform:none}to{transform:translateX(-101%)}}
+
+/* ---- sound button: the same corner on every screen, above entrances and face-offs ---- */
+#sound{position:absolute;z-index:25;top:calc(4px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));width:44px;height:44px;padding:0;display:grid;place-items:center;background:var(--paper);color:var(--ink);border:2.5px solid var(--ink)}
+#sound svg{width:26px;height:26px}#sound path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#sound .box{fill:currentColor}#sound[aria-pressed=false] .on,#sound[aria-pressed=true] .off{display:none}
+.bar{padding-right:52px}
+.bar span,.bar button{white-space:nowrap}
+@media(max-width:959px) and (orientation:portrait){.poster{--t:min(33vw - 14px,20dvh,170px)}.mast span{font-size:min(20.8vw - 15px,9rem)}}
+@media(max-width:370px),(orientation:landscape) and (max-height:500px){.table>.bar span,.fight>.bar span{font-size:1.08rem}.bar i{font-size:.92rem;margin-left:4px}.bar button{padding:0 7px;font-size:.95rem}}
+/* sideways: the corner of the picture, clear of Reroll and the cards; the picture stays put, so the button does too */
+@media(orientation:landscape) and (max-height:500px){#sound{position:fixed;right:auto;left:calc(env(safe-area-inset-left) + (100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 38px)*.4 - 38px)}.table>.bar,.fight>.bar{padding-right:60px}.poster h1{font-size:min(11vw,25dvh)}.mast span{font-size:min(6.4vw,4rem)}}
+
+/* ---- dragging a card onto a trait ---- */
+.table .card{touch-action:none;cursor:grab}.card.lifted{opacity:.28}.held-card{z-index:18;pointer-events:none;cursor:grabbing;filter:drop-shadow(8px 10px 0 #12131F99)}
+.dragging .card:not(.lifted){opacity:.6}.slot.open{border-color:#F4B73F;border-style:solid}.slot.over{background:#F4B73F!important;color:var(--ink)!important;scale:1.05}.slot.over *{color:var(--ink)!important}
+/* ---- numbers climbing ---- */
+.row.racing{outline:3px solid #F4B73F;outline-offset:-3px}.row.racing .num{color:inherit;opacity:1}
+
+/* ---- how to play as a comic strip ---- */
+.guide{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.guide li{border:3px solid var(--ink);background:#FFF9EE;display:grid;grid-template-rows:128px 1fr;min-width:0}.guide li>div{position:relative;overflow:hidden;border-bottom:3px solid var(--ink);background:radial-gradient(circle,#12131F22 24%,#0000 27%) 0 0/8px 8px,#A9CDE8}.guide p{padding:7px 9px 9px;font-size:.98rem;line-height:1.28}.guide p b{font:700 1.08rem/1.15 BarlowC,sans-serif}
+.g1 .vpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}.g1 b{position:absolute;right:8px;top:4px;font:400 4.4rem/1 Anton,sans-serif;color:#F4B73F;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;animation:g-nod 2.4s ease-in-out infinite alternate}@keyframes g-nod{from{transform:rotate(-7deg)}to{transform:rotate(9deg) scale(1.07)}}
+.g-card{position:absolute;width:58px;height:78px;border:3px solid var(--ink);background:var(--paper);overflow:hidden}.g-card .art{width:100%;height:100%;object-fit:cover;object-position:62% 25%}
+.guide .g2{background-color:#F4B73F}.g2 .g-card{top:30px;left:calc(50% - 29px)}.g2 .g-card:first-child{translate:-52px 0;rotate:-7deg}.g2 .g-card:last-child{translate:52px 0;rotate:7deg}.g2 .up{z-index:1;animation:g-lift 2.8s ease-in-out infinite}@keyframes g-lift{0%,25%{transform:none}50%,80%{transform:translateY(-14px) scale(1.12)}100%{transform:none}}
+.guide .g3{background-color:#5E1B26}.g3 span{position:absolute;left:8px;right:8px;bottom:9px;font:700 1.15rem/1 BarlowC,sans-serif;color:var(--paper);border:3px dashed #F4B73F;padding:9px 8px}.g3 .g-card{left:calc(50% + 4px);top:8px;z-index:1;animation:g-drop 2.8s cubic-bezier(.5,0,.3,1) infinite}@keyframes g-drop{0%,20%{transform:none;opacity:1}58%{transform:translateY(38px) scale(.6) rotate(-8deg);opacity:1}72%,90%{transform:translateY(46px) scale(.3);opacity:0}91%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+.guide .g4{background-color:#161B30}.g4 .fighter{position:absolute;right:-26px;top:8px;height:150px;width:auto}.g4 b{position:absolute;z-index:1;left:10px;top:22px;font:400 4rem/1 Anton,sans-serif;color:#F4B73F}.g4 small{display:block;margin-top:2px;font:700 1.1rem/1 BarlowC,sans-serif;color:var(--paper)}
+@media(min-width:960px){.guide li{grid-template-rows:140px 1fr}}
+/* ---- faces on filled traits ---- */
+.slot{position:relative}.slot .mug{position:absolute;right:0;top:0;bottom:0;width:38px;overflow:hidden;border-left:2px solid var(--ink);pointer-events:none}.slot .mug .art{width:100%;height:100%;object-fit:cover;object-position:60% 22%}.slot.has{padding-right:43px}
+@media(min-width:620px){.slot .mug{width:58px}.slot.has{padding-right:66px}}@media(max-width:350px){.slot .mug{width:29px}.slot.has{padding-right:33px}}
+@media(orientation:landscape) and (max-height:500px){.slot .mug{display:none}.slot.has{padding-right:6px}}
+/* a two-line question stays clear of the lifted card */
+@media(max-width:619px){.choosing .ask{align-items:flex-start}.choosing .ask h2{font-size:1.04rem;padding-top:0}}
+/* ---- the gauntlet gets darker ---- */
+body{isolation:isolate}#app::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,#07070DB0,#07070D 85%);opacity:var(--dusk,0);transition:opacity 1.2s}
+@media(prefers-reduced-motion:reduce){.guide *{animation:none!important}}
+
+/* ---- the villain's effect: in the Clash above their picture and below the fighter; in Picking over the whole screen: the scene behind the cards, and floating things in front of them ---- */
+.fxc{position:absolute;max-width:none;z-index:1;pointer-events:none}.fxc.all,.fxf{position:fixed;left:0;top:0;max-width:none;pointer-events:none}.fxf{z-index:2}.villain>.copy{pointer-events:none;transition:none}
+/* held sideways, the fighter no longer covers the clue or the villain's name */
+@media(orientation:landscape) and (max-height:500px){.stage .villain h1,.stage .villain .clue{z-index:3}}
+.table .play{position:relative;z-index:2}.table .villain h1,.table .villain .clue{position:relative;z-index:2}
+.table .ask h2,.table .based,.table .held{text-shadow:0 0 3px #12131F,0 0 7px #12131F,0 1px 0 #12131F}.table .slot:not(.has){background-color:#4A1520E6}
+:where(.table,.fight)>.bar{position:relative;z-index:3}

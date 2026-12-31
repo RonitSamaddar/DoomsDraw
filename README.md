@@ -66,6 +66,17 @@ app/              the whole game; this is the only folder that gets published
   js/app.js       screens and input
   js/art.js       card pictures and the stitched fighter
   js/scene.js     live halftone villain scenes (WebGL)
+  js/show.js      entrances, comic strikes and sound effects
+  js/more.js      the finish, the result picture and the closer look at a card
+  js/music.js     each villain's music
+  js/drama.js     face-off, momentum, last trait and ink wipe
+  js/live.js      dragging cards and climbing numbers
+  js/journey.js   the comic-strip guide
+  js/ambience.js  quiet background music for each villain
+  js/effects.js   villain effects on screen: when and where they show
+  js/scenes.js    what each villain does to the cards while you pick
+  js/parts.js     moving picture parts, and wear on cards and traits
+  js/brush.js     drawing tools the effects share
   cards/          one drawn picture per character
   sw.js           offline play
 tools/            local server, balance simulator, screenshots

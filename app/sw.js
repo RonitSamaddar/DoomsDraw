@@ -1,13 +1,17 @@
 // Whole game is stored on install, so it opens with no connection.
 const V='doomsdraw-1.0.0';
-const FILES=['./','index.html','style.css','manifest.webmanifest','js/app.js','js/data.js','js/rules.js','js/engine.js','js/store.js','js/art.js','js/scene.js','fonts/anton.woff2','fonts/barlow-500.woff2','fonts/barlow-700.woff2','fonts/barlow-c-700.woff2','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png',
+const FILES=['./','index.html','style.css','manifest.webmanifest','js/app.js','js/data.js','js/rules.js','js/engine.js','js/store.js','js/art.js','js/scene.js','js/show.js','js/more.js','js/music.js','js/drama.js','js/live.js','js/journey.js','js/ambience.js','js/effects.js','js/brush.js','js/parts.js','js/scenes.js','fonts/anton.woff2','fonts/barlow-500.woff2','fonts/barlow-700.woff2','fonts/barlow-c-700.woff2','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png',
  'cards/adam-warlock.svg','cards/agatha-harkness.svg','cards/america-chavez.svg','cards/ant-man.svg','cards/black-panther.svg','cards/black-widow.svg','cards/captain-america.svg','cards/captain-marvel.svg','cards/darcy-lewis.svg','cards/daredevil.svg','cards/doctor-strange.svg','cards/drax.svg','cards/gamora.svg','cards/groot.svg','cards/hank-pym.svg','cards/happy-hogan.svg','cards/hawkeye.svg','cards/hulk.svg','cards/human-torch.svg','cards/ikaris.svg','cards/invisible-woman.svg','cards/iron-man.svg','cards/ironheart.svg','cards/kate-bishop.svg','cards/loki.svg','cards/mantis.svg','cards/mister-fantastic.svg','cards/moon-knight.svg','cards/mordo.svg','cards/ms-marvel.svg','cards/mbaku.svg','cards/nebula.svg','cards/nick-fury.svg','cards/okoye.svg','cards/quicksilver.svg','cards/rocket-raccoon.svg','cards/sam-wilson.svg','cards/scarlet-scarab.svg','cards/scarlet-witch.svg','cards/sentry.svg','cards/sersi.svg','cards/shang-chi.svg','cards/she-hulk.svg','cards/shuri.svg','cards/silver-surfer.svg','cards/spider-man.svg','cards/star-lord.svg','cards/sylvie.svg','cards/the-ancient-one.svg','cards/the-punisher.svg','cards/the-thing.svg','cards/the-wasp.svg','cards/thor.svg','cards/valkyrie.svg','cards/vision.svg','cards/war-machine.svg','cards/wiccan.svg','cards/winter-soldier.svg','cards/wong.svg','cards/yelena-belova.svg','cards/vulture.svg','cards/mysterio.svg','cards/killmonger.svg','cards/red-skull.svg','cards/ronan.svg','cards/ultron.svg','cards/high-evolutionary.svg','cards/gorr.svg','cards/hela.svg','cards/dormammu.svg','cards/kang.svg','cards/thanos.svg','cards/doctor-doom.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('doomsdraw-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-// Online: always the newest pushed files. Offline or slow (3 s): the stored copy.
+// The stored copy opens at once. Three seconds later, when the page has loaded, newer files are fetched
+// behind it and swapped in together, so old and new never mix.
+const CORE=FILES.filter(f=>!f.startsWith('cards/'));
+async function same(a,b){if(!a)return false;const[x,y]=await Promise.all([a.clone().arrayBuffer(),b.clone().arrayBuffer()]);if(x.byteLength!==y.byteLength)return false;const p=new Uint8Array(x),q=new Uint8Array(y);return p.every((v,i)=>v===q[i])}
+let busy;async function update(){const c=await caches.open(V),got=await Promise.all(CORE.map(f=>fetch(f,{cache:'no-cache'})));if(!got.every(r=>r.ok))return;
+  let changed=false;for(let i=0;i<CORE.length&&!changed;i++)changed=!await same(await c.match(CORE[i]),got[i]);if(!changed)return;
+  await Promise.all(CORE.map((f,i)=>c.put(f,got[i])));for(const w of await self.clients.matchAll())w.postMessage('new')}
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  e.respondWith((async()=>{const c=await caches.open(V),old=()=>c.match(e.request,{ignoreSearch:true});
-    const net=fetch(e.request.url,{cache:'no-cache'}).then(r=>{if(r.ok)c.put(e.request.url.split('?')[0],r.clone());return r});
-    e.waitUntil(net.catch(()=>{}));
-    const slow=new Promise(r=>setTimeout(r,3000)).then(old);
-    try{return await Promise.race([net,slow.then(r=>r||net)])}catch{return(await old())||Response.error()}})())});
+  const card=u.pathname.includes('/cards/');if(e.request.mode==='navigate')e.waitUntil(busy||=new Promise(r=>setTimeout(r,3000)).then(update).catch(()=>{}).finally(()=>busy=null));
+  e.respondWith((async()=>{const c=await caches.open(V),old=await c.match(e.request,{ignoreSearch:true}),net=()=>fetch(e.request.url,{cache:'no-cache'}).then(r=>{if(r.ok&&card)c.put(u.origin+u.pathname,r.clone());return r});
+    if(!old)return net();if(card)e.waitUntil(net().catch(()=>{}));return old})())});
