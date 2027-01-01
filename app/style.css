@@ -66,7 +66,7 @@ details>div{padding:0 14px 14px;display:grid;gap:10px;max-width:66ch}
 .card.on{transform:translateY(-9px) rotateX(9deg) scale(1.045);z-index:2;outline:5px solid var(--hot);outline-offset:-1px}
 .bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,1.02fr) minmax(0,1fr);gap:6px;margin-top:14px;align-items:center}
 .col{display:grid;gap:6px}
-.fig{height:206px;filter:drop-shadow(5px 6px 0 #12131F55)}
+.fig{height:206px}
 .slot{min-height:47px;padding:4px 7px;text-align:left;display:flex;flex-direction:column;justify-content:center;border:2px dashed currentColor;color:var(--on);min-width:0;transition:background .15s,transform .15s}
 .slot b{font:700 1.06rem/1.05 BarlowC,sans-serif}.slot span{font-size:.8rem;line-height:1.08;overflow-wrap:break-word}
 .slot:not(.has):not(.lit) span{opacity:.88}
@@ -74,19 +74,19 @@ details>div{padding:0 14px 14px;display:grid;gap:10px;max-width:66ch}
 @media(prefers-color-scheme:dark){.slot.has{border-color:var(--edge)}}
 .slot.lit{background:var(--paper);color:var(--ink);border:3px solid var(--hot);padding:3px 6px}
 /* fighter pieces */
-.part{translate:calc(var(--mx)*var(--d)*1px) calc(var(--my)*var(--d)*.7px)}
+
 .cut{fill:none;stroke:#12131F;stroke-width:4.5;stroke-linejoin:round}.mis{fill:#A9CDE8;transform:translate(3.5px,3px)}
 .shade{fill:#12131F;opacity:.62}.line{fill:none;stroke:#12131F;stroke-width:3.4;stroke-linecap:square}.eyes{fill:#F6EBDD;stroke:#12131F;stroke-width:3.5;paint-order:stroke}
 .blank{fill:var(--on);fill-opacity:.07;stroke:var(--on);stroke-width:2;stroke-dasharray:5 5;stroke-linejoin:round}
 .fresh{animation:stick .42s .26s cubic-bezier(.2,1.5,.4,1) backwards}
 @keyframes stick{from{transform:scale(1.7) rotate(-9deg);opacity:0}}
-.part.lost{transform:translate(0,7px) rotate(4deg);filter:grayscale(1) brightness(.55)}
-.part.lost .mis{opacity:0}.part.struck{transition:transform .3s,filter .3s}
-.part.won.struck{animation:pop .4s}@keyframes pop{35%{transform:scale(1.22)}}
+
+
+@keyframes pop{35%{transform:scale(1.22)}}
 /* fight */
 .stage{position:relative;height:clamp(230px,38dvh,400px)}
 .stage .villain{align-items:flex-start}.stage .clue{max-width:56%;font-size:1rem}
-.stage .hero{position:absolute;right:2%;bottom:-6px;height:88%;aspect-ratio:262/340;filter:drop-shadow(-7px 6px 0 #12131Fcc)}
+.stage .hero{position:absolute;right:2%;bottom:-6px;height:88%;aspect-ratio:262/340}
 .fx{position:absolute;inset:0}
 .sfx{position:absolute;width:150px;height:104px;margin:-52px -75px;display:grid;place-items:center;transform:rotate(var(--r));animation:sfx .56s both cubic-bezier(.15,1.6,.4,1)}
 .sfx svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.sfx path{fill:#A9CDE8;stroke:#12131F;stroke-width:4;vector-effect:non-scaling-stroke}.sfx b{position:relative;font:400 1.7rem/1 Anton,sans-serif;color:var(--ink)}
@@ -110,8 +110,8 @@ details>div{padding:0 14px 14px;display:grid;gap:10px;max-width:66ch}
 .cover .villain{position:absolute;inset:0;border:0;border-bottom:4px solid var(--ink)}
 .mast{position:absolute;inset:8px 12px auto}.mast span{display:block;font:400 min(21.5vw,9rem)/1 Anton,sans-serif;color:#A9CDE8;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
 .loss .mast span{color:#C1A29D}.mast small{display:inline-block;background:var(--paper);color:var(--ink);font:700 1rem/1 BarlowC,sans-serif;padding:5px 8px;margin-top:6px}
-.cover .hero{position:absolute;left:50%;bottom:-7%;height:84%;aspect-ratio:262/340;translate:-42% 0;filter:drop-shadow(-9px 8px 0 #12131Fdd)}
-.loss .hero{rotate:-9deg;bottom:-15%}
+.cover .hero{position:absolute;left:50%;bottom:-7%;height:84%;aspect-ratio:262/340;translate:-42% 0}
+
 .stamp{position:absolute;right:8px;top:min(24vw,10rem);width:104px;height:104px;display:grid;place-items:center;transform:rotate(9deg)}
 .stamp svg{position:absolute;inset:0}.stamp path{fill:#A9CDE8;stroke:#12131F;stroke-width:3.5}.stamp b{position:relative;font:400 3.5rem/1 Anton,sans-serif;color:#F6EBDD;-webkit-text-stroke:6px #12131F;paint-order:stroke fill}
 .loss .stamp path{fill:#70343C}
@@ -151,7 +151,7 @@ details>div{padding:0 14px 14px;display:grid;gap:10px;max-width:66ch}
 .mast span{font-size:min(19.5vw,9rem);white-space:nowrap}
 .acts .big{background:var(--hot);color:var(--ink);font:400 1.35rem/1 Anton,sans-serif;min-height:54px}
 .card.on{transform:translateY(-4px) rotateX(7deg) scale(1.03)}
-.part.lost{filter:sepia(.35) saturate(.6) brightness(.5)}
+
 @media(min-width:960px){.mast span{font-size:min(8vw,5.9rem)}}
 @media(max-width:700px){.sfx{width:118px;height:84px;margin:-42px -59px}.sfx b{font-size:1.35rem}}
 main{overflow-x:clip}
@@ -275,7 +275,6 @@ main{overflow-x:clip}
 .sum div:nth-child(2):not(.sq) span{max-width:3.7em;line-height:1.1}@media(max-width:619px){.sum{gap:14px}.chips i{width:min(7.6vw,32px)}}
 
 /* ---- the fighter is alive ---- */
-.stage .fighter .part.full{animation:breathe 2.6s ease-in-out infinite alternate}.stage .fighter [data-part="2"]{animation-delay:-.5s}.stage .fighter [data-part="3"],.stage .fighter [data-part="4"]{animation-delay:-1.1s}.stage .fighter [data-part="5"]{animation-delay:-1.6s}.stage .fighter [data-part="1"]{animation:none}
 @keyframes breathe{from{translate:0 1.6px}to{translate:0 -2.6px}}
 .stage .hero.lunge{animation:lunge .55s cubic-bezier(.2,.9,.3,1)}.stage .hero.reel{animation:reel .6s cubic-bezier(.2,.9,.3,1)}
 @keyframes lunge{30%{transform:translate(-26%,-2%) rotate(-7deg) scale(1.05)}}@keyframes reel{25%{transform:translate(9%,2%) rotate(9deg)}60%{transform:translate(3%,0) rotate(-2deg)}}
@@ -290,14 +289,14 @@ main{overflow-x:clip}
 .look .art{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-bottom:5px solid var(--ink)}.look b{display:block;font:400 2.2rem/1 Anton,sans-serif;padding:12px 14px 4px}.look span{display:block;padding:0 14px 14px;font-size:1.1rem}@keyframes look{from{transform:scale(.6) rotate(6deg)}}
 .held{font-size:.92rem;text-align:center;margin-top:8px}
 .acts.three{grid-template-columns:repeat(3,1fr)}.acts.three button{padding:0 6px}
-@media(prefers-reduced-motion:reduce){.stage .fighter .part.full,.stage .hero.lunge,.stage .hero.reel{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.stage .fighter,.stage .hero.lunge,.stage .hero.reel{animation:none!important}}
 
 /* ---- face-off before a fight ---- */
 .vs{position:fixed;inset:0;z-index:20;overflow:hidden;background:#12131F}
 .vs-them,.vs-you{position:absolute;inset:0;will-change:transform}
 .vs-them{clip-path:polygon(0 0,100% 0,100% 37%,0 59%);animation:vs-l .42s both cubic-bezier(.2,.9,.2,1)}.vs-you{clip-path:polygon(0 60.2%,100% 38.2%,100% 100%,0 100%);background:radial-gradient(circle,#A9CDE855 22%,#0000 25%) 0 0/12px 12px,#5E1B26;animation:vs-r .42s .1s both cubic-bezier(.2,.9,.2,1)}
 .vs-them>div{position:absolute;inset:0 0 40%;animation:vs-in 2.2s both linear}.vs-them .vpic{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.vs-you>div{position:absolute;right:0;bottom:-7%;height:62%;aspect-ratio:262/340;filter:drop-shadow(-8px 7px 0 #12131Fcc);animation:vs-in 2.2s both linear}.vs-you svg{width:100%;height:100%;overflow:visible}
+.vs-you>div{position:absolute;right:0;bottom:-7%;height:62%;aspect-ratio:262/340;animation:vs-in 2.2s both linear}.vs-you svg{width:100%;height:100%;overflow:visible}
 @keyframes vs-l{from{transform:translateX(-102%)}}@keyframes vs-r{from{transform:translateX(102%)}}@keyframes vs-in{from{scale:1}to{scale:1.07}}
 .vs>div>b{position:absolute;font:400 min(calc(96vw/var(--len,8)),4.6rem)/.98 Anton,sans-serif;color:var(--paper);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;rotate:-4deg}
 .vs-them>b{left:16px;top:calc(14px + env(safe-area-inset-top))}.vs-you>b{left:16px;bottom:calc(26px + env(safe-area-inset-bottom));font-size:min(11vw,4.2rem);max-width:3.6em}
@@ -355,7 +354,7 @@ body{isolation:isolate}#app::before{content:"";position:fixed;inset:0;z-index:-1
 /* held sideways, the fighter no longer covers the clue or the villain's name */
 @media(orientation:landscape) and (max-height:500px){.stage .villain h1,.stage .villain .clue{z-index:3}}
 .table .play{position:relative;z-index:2}.table .villain h1,.table .villain .clue{position:relative;z-index:2}
-.table .ask h2,.table .based,.table .held{text-shadow:0 0 3px #12131F,0 0 7px #12131F,0 1px 0 #12131F}.table .slot:not(.has){background-color:#4A1520E6}
+.table .ask h2,.table .based,.table .held{text-shadow:0 0 3px #12131F,0 0 7px #12131F,0 1px 0 #12131F}.table .slot:not(.has):not(.lit){background-color:#4A1520E6}
 :where(.table,.fight)>.bar{position:relative;z-index:3}
 
 /* The story as a comic strip */
@@ -480,3 +479,28 @@ body{isolation:isolate}#app::before{content:"";position:fixed;inset:0;z-index:-1
 /* guide: dark text on its light cards, all four in view */.hq .guide li{color:#12131F;flex:none}.hq .guide{display:grid;overflow:visible;margin:0;padding:0}.hq .guide p{font-size:1.02rem;line-height:1.3}
 @media(min-width:700px){.hq .guide{grid-template-columns:repeat(4,1fr)}}
 /* the comic as its own stage */.telling{min-height:100dvh;background:#12131F}.reader.stage footer .big{min-width:136px}.reader.stage{animation:rise .35s backwards}@media(prefers-reduced-motion:reduce){.reader.stage{animation:none}}
+
+/* The fighter: part pictures stacked by fighter.js */
+.fighter{position:relative;aspect-ratio:3/4}.part{position:absolute;inset:0;display:block;pointer-events:none}.part canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.part[data-part="0"]{transform-origin:49% 52%}.part[data-part="1"]{transform-origin:49% 92%}.part[data-part="2"]{transform-origin:50% 24%}.part[data-part="3"]{transform-origin:37% 30%}.part[data-part="4"]{transform-origin:61% 29%}.part[data-part="5"]{transform-origin:48% 25%}.part[data-part="6"]{transform-origin:60% 24%;translate:calc(var(--mx)*-4px) calc(var(--my)*-3px)}
+.part.gap[data-part="6"]{opacity:.55}
+/* the villain's light comes in from the front of the fighter */
+.ray{position:absolute;left:-46%;top:-6%;width:125%;height:108%;pointer-events:none;clip-path:polygon(0 4%,0 13%,62% 100%,100% 84%,100% 12%);background:linear-gradient(112deg,var(--l),#0000 78%);opacity:.38;-webkit-mask:linear-gradient(97deg,#0000 6%,#000 52%);mask:linear-gradient(97deg,#0000 6%,#000 52%)}
+.ray::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,var(--l),#0000 66%);-webkit-mask:radial-gradient(circle,#000 30%,#0000 36%) 0 0/7px 7px;mask:radial-gradient(circle,#000 30%,#0000 36%) 0 0/7px 7px}
+.fig .ray{left:-14%;width:100%}.stage .ray{left:-34%;width:115%;animation:ray 3.4s ease-in-out infinite alternate}@keyframes ray{from{opacity:.24}to{opacity:.44}}
+/* a part locks on when it is filled */
+.part.fresh{animation:lock .62s .2s both cubic-bezier(.2,.9,.3,1)}@keyframes lock{0%{opacity:0;scale:1.35;filter:brightness(5)}35%{opacity:1;scale:.97;filter:brightness(4)}60%{scale:1.02;filter:brightness(2)}100%{opacity:1;scale:1;filter:none}}
+.stage .fighter{transform-origin:50% 96%;animation:breathe 2.6s ease-in-out infinite alternate}
+/* the part for the trait being settled does the work */
+.part.won.struck{animation:act-0 .6s cubic-bezier(.2,.9,.3,1)}.part.won.struck[data-part="1"]{animation-name:act-1}.part.won.struck[data-part="2"]{animation-name:act-2}.part.won.struck[data-part="3"]{animation-name:act-3}.part.won.struck[data-part="4"]{animation-name:act-4}.part.won.struck[data-part="5"]{animation-name:act-5}.part.won.struck[data-part="6"]{animation-name:act-6}
+@keyframes act-0{30%{transform:scale(1.13,1.08);filter:brightness(1.9)}}@keyframes act-1{25%{transform:translateX(-9%) skewX(9deg);filter:brightness(1.8)}50%{transform:translateX(4%) skewX(-4deg)}}@keyframes act-2{35%{transform:skewX(-13deg) scale(1.16,1.04);filter:brightness(2)}}@keyframes act-3{18%{transform:translate(4%,2%)}38%{transform:translate(-24%,-3%) rotate(-10deg) scale(1.1);filter:brightness(1.8)}}@keyframes act-4{38%{transform:rotate(58deg);filter:brightness(1.9)}62%{transform:rotate(52deg)}}@keyframes act-5{30%{transform:translate(-3%,-2%) scale(1.14);filter:brightness(2.6)}}@keyframes act-6{32%{transform:scale(1.45) rotate(14deg);filter:brightness(2)}}
+.part.lost.struck{animation:crackd .55s cubic-bezier(.3,.9,.3,1)}@keyframes crackd{0%{filter:brightness(5)}14%{transform:translate(3%,1%);filter:brightness(.3)}28%{transform:translate(-2%,0)}44%{transform:translate(1.5%,1%);filter:brightness(1.5)}60%{filter:brightness(.5)}100%{transform:none;filter:none}}
+/* Face-off: a dark shape until the villain's light reaches it */
+.vs-you .fighter{width:100%;height:100%}.vs-you .part{animation:emerge 1.1s .5s both ease-out}.vs-you .ray{animation:beam .8s .35s both ease-out}@keyframes emerge{0%{filter:brightness(.05)}45%{filter:brightness(.22)}65%{filter:brightness(1.5)}100%{filter:none}}@keyframes beam{0%{opacity:0;scale:.3 1;transform-origin:0 0}100%{opacity:.6;scale:1;transform-origin:0 0}}
+.hq-art .pf .fighter{width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.ray,.part,.part.struck,.part.fresh{animation:none!important}}
+.loss .cover .hero{bottom:3%}.loss .cover .hero .fighter{transform:scale(1.08);transform-origin:50% 90%}
+/* a win raises both fists, so the grade moves off the raised hand */
+.win .cover .stamp{right:auto;left:10px;top:auto;bottom:33%}
+.fig{position:relative;z-index:0}.bench .col{position:relative;z-index:1}@media(max-width:619px){.fig .fighter{transform:scale(1.34);transform-origin:46% 52%}}
+.fig .ray{top:12%;height:88%}

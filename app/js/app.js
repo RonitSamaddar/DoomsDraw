@@ -2,7 +2,7 @@ import {TRAITS,TRAIT_TYPE,MEANING,HEROES,VILLAINS,FOES} from './data.js';
 import {battle,possible,foeOf,partners,BOOST} from './rules.js';import * as Q from './missions.js';import {album,missions,after,TOTAL} from './album.js';import * as M from './modes.js';import * as X from './extra.js';import * as ash from './dust.js';import {home as hq} from './home.js';import * as book from './reader.js';import {tell} from './story.js';import {strip} from './strip.js';
 import * as E from './engine.js';
 import * as store from './store.js';
-import {figure,heroPic,villainPic,burst,PART_AT} from './art.js';
+import {figure,heroPic,villainPic,burst,PART_AT,LIGHT} from './art.js';
 import {mount,shock,ACCENT} from './scene.js';
 import * as show from './show.js';
 import * as more from './more.js';
@@ -62,7 +62,7 @@ function table(g){
   return`<section class="screen table ${g.sel!==null?'choosing':''}">${top(g)}<div class="vwrap">${villain(g)}</div>
   <div class="play"><div class="ask"><h2 id="ask">${promptText(g)}</h2>${up?'<button class="side" data-do="keep" data-k="keep">Keep fighter</button>':noRoll?'':`<button class="side" data-do="reroll" data-k="reroll" ${g.reroll?'':'disabled'}>${g.reroll?'Reroll':'Reroll used'}</button>`}</div>
   <div class="hand n${kept?7:hand.length} ${kept?'kept':''} ${mask?'masks':''}">${(kept||hand).map((h,i)=>kept&&!hand.includes(h)?'<span class="gap" aria-hidden="true"></span>':`<button class="card c${i} ${g.sel===h?'on':''} ${deal?.h===h?'offer':''}" data-do="select" data-v="${h}" data-k="card-${i}" aria-pressed="${g.sel===h}">${mask?'<span class="pic mask" aria-hidden="true">?</span>':`<span class="pic">${heroPic(h)}</span>${knows(g,h)}<b>${HEROES[h].name}</b>`}${deal?.h===h?`<strong>${TRAITS[deal.t]} ${deal.v}</strong>`:''}${g.mem?.[h]?`<strong class="mem">${Object.entries(g.mem[h]).map(([t,n])=>`${TRAITS[t]} ${n}`).join(', ')}</strong>`:''}<span class="hint">${HEROES[h].hint}</span></button>`).join('')}</div>${deal?`<p class="price"><i aria-hidden="true">${villainPic(M.DOOM)}</i><span><b>Doom offers ${HEROES[deal.h].name}.</b> ${M.priceText(deal)}</span></p>`:''}${tip(g)?'<p class="held">Drag or tap a card. Hold it to look closer.</p>':''}
-  <div class="bench"><div class="col">${[5,3,0,1].map(t=>slot(g,t)).join('')}</div><div class="fig">${figure(g.picks,{fresh:freshPart})}</div><div class="col">${[6,2,4].map(t=>slot(g,t)).join('')}</div></div>${FOOT}</div></section>`;
+  <div class="bench"><div class="col">${[5,3,0,1].map(t=>slot(g,t)).join('')}</div><div class="fig">${figure(g.picks,{fresh:freshPart,lit:LIGHT[g.vi],ray:1})}</div><div class="col">${[6,2,4].map(t=>slot(g,t)).join('')}</div></div>${FOOT}</div></section>`;
 }
 const stateOf=r=>r.winner>0?'won':r.winner<0?'lost':'tied';
 const whyRow=(r,v)=>!v?'':whyType(r,v)+(r.with?.length&&r.value>r.mid?`<span class="why ch">+${r.value-r.mid} with ${HEROES[r.with[0]].name}</span>`:'');
@@ -74,7 +74,7 @@ const tally=(b,open)=>{const w=b.rows.filter(r=>open.includes(r.trait)&&r.winner
 const statesFor=(b,open)=>Object.fromEntries(b.rows.map((r,t)=>[t,open.includes(t)?stateOf(r):'']));
 function fight(g){
   const b=E.outcome(g),open=b.order.slice(0,g.shown);
-  return`<section class="screen fight">${top(g)}<div class="stage" style="--lead:${drama.lead(b,g.shown)}">${villain(g)}<div class="hero">${figure(g.picks,{states:statesFor(b,open),label:g.mode==='side'?'Their team':'Your fighter'})}<div class="fx" aria-hidden="true"></div></div></div>
+  return`<section class="screen fight">${top(g)}<div class="stage" style="--lead:${drama.lead(b,g.shown)*(g.mode==='side'?-1:1)}">${villain(g)}<div class="hero">${figure(g.picks,{states:theirs(g,statesFor(b,open)),lit:LIGHT[g.vi],ray:1,label:g.mode==='side'?'Their team':'Your fighter'})}<div class="fx" aria-hidden="true"></div></div></div>
   <div class="play">${tally(b,open)}${rowsHTML(b,open)}<button class="big" data-do="skip" data-k="skip">Skip</button>${FOOT}</div></section>`;
 }
 const chips=(b)=>b.rows.map(r=>`<i class="${stateOf(r)}" title="${TRAITS[r.trait]}" style="animation-delay:${.35+r.trait*.06}s">${heroPic(r.hero)}</i>`).join('');
@@ -91,6 +91,8 @@ function side(g){ // the number beside the grade: something to chase
 }
 function best(g,b){const h=!/gauntlet|deal|side|loop/.test(g.mode)&&g.tw?.k!=='called'&&E.hands(g);if(!h)return'';const n=possible(h,E.foe(g));
   return`<p class="could">${n<=b.won?`<b>${b.won} of 7</b> was the most your cards could win. You found it.`:`Your cards could have won <b>${n} of 7</b>.`}</p>`}
+// On Villain's side you are the villain, so the fighter on screen wins what you lose.
+const theirs=(g,st)=>g.mode!=='side'?st:Object.fromEntries(Object.entries(st).map(([t,s])=>[t,s==='won'?'lost':s==='lost'?'won':s]));
 const sided=s=>({...s,panels:s.panels.map(p=>({...p,text:p.text.replace(/\byour fighter\b/g,'their team').replace(/\bYour fighter\b/g,'Their team')}))});
 function result(g){
   const b=E.outcome(g),F=foeOf(E.foe(g)),v=FOES[F.guard[0]],all=[0,1,2,3,4,5,6];
@@ -100,7 +102,7 @@ function result(g){
   const news=[...(g.quests||[]).filter(q=>q.done).map(q=>`<b>Mission complete:</b> ${Q.byKey(q.k).t}`),...(g.mode==='gauntlet'&&!more?[clear?'You beat the whole gauntlet.':`Your run ends with ${g.wins} ${g.wins===1?'win':'wins'}.`]:[]),...(g.mode==='loop'?[b.win?`You broke the loop on try ${g.loop}.`:M.learns(b).length?`Kang will guard ${list(M.learns(b).map(t=>TRAITS[t]))} next time.`:'Kang learned nothing from that one.']:[]),...(g.found?.length?[`<b>${g.found.length} new ${g.found.length===1?'pair':'pairs'}</b> in your album`]:[]),...(duel(g)||g.mode==='side'?[]:[`<b>${v.name}</b> was weak to <b>${PL[v.weak]}</b> this time.`])];
   const sd=side(g);
   return`<section class="screen result rs ${b.win?'win':'loss'}"><div class="cover"><div class="villain ${duel(g)?'both':''}" data-scene="${g.vi}">${villainPic(g.vi)}${duel(g)?villainPic(g.vb):''}</div><div class="mast"><span aria-hidden="true">DoomsDraw</span><small>${MODE[g.mode]}${g.mode==='gauntlet'?`, fight ${g.vi+1} of ${VILLAINS.length}`:''}</small></div>
-   <div class="hero">${figure(g.picks,{states:statesFor(b,all),label:'Your finished fighter'})}</div>
+   <div class="hero">${figure(g.picks,{states:theirs(g,statesFor(b,all)),lit:LIGHT[g.vi],pose:b.win!==(g.mode==='side')?1:2,label:'Your finished fighter'})}</div>
    <div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="${burst()}"/></svg><b>${b.grade}</b></div>
    <div class="head"><h1>${head}</h1><p>${g.mode==='side'?`${b.won}–${b.lost} as ${F.name}`:`${b.won}–${b.lost} against ${F.name}`}</p></div></div>
   <div class="play"><div class="faces" role="list" aria-label="${b.won} of 7 traits won">${b.rows.map(r=>`<div role="listitem" class="${stateOf(r)}"><i aria-hidden="true">${heroPic(r.hero)}</i><b>${SHORT[r.trait]}</b><span class="sr">${TRAITS[r.trait]}, ${HEROES[r.hero].name}: ${r.winner>0?'won':r.winner<0?'lost':'tied'}</span></div>`).join('')}</div>
@@ -149,12 +151,12 @@ function reveal(g){                                   // updates in place so not
   if(!g||g.phase!=='battle'){render();return}
   const b=E.outcome(g),open=b.order.slice(0,g.shown),t=open.at(-1),r=b.rows[t];
   const tmp=document.createElement('div');tmp.innerHTML=rowsHTML(b,open);
-  drama.lastOver($('.stage'));{const n=drama.lead(b,g.shown),won=open.filter(k=>b.rows[k].winner===r.winner).length;drama.momentum($('.stage'),n);show.ambient(g.vi,layerOf(g,n));aura.answer(r.winner,n,r.winner&&won===4)}$(`[data-row="${t}"]`).replaceWith(tmp.querySelector(`[data-row="${t}"]`));$(`[data-row="${t}"]`).classList.add('hit');
+  drama.lastOver($('.stage'));{const n=drama.lead(b,g.shown),won=open.filter(k=>b.rows[k].winner===r.winner).length;drama.momentum($('.stage'),g.mode==='side'?-n:n);show.ambient(g.vi,layerOf(g,n));aura.answer(r.winner,n,r.winner&&won===4)}$(`[data-row="${t}"]`).replaceWith(tmp.querySelector(`[data-row="${t}"]`));$(`[data-row="${t}"]`).classList.add('hit');
   tmp.innerHTML=tally(b,open);$('.tally').replaceWith(tmp.firstChild);
-  const p=$(`.fighter [data-part="${t}"]`);p?.classList.add(stateOf(r),'struck');
+  const p=$(`.fighter [data-part="${t}"]`);if(p){const s=theirs(g,{[t]:stateOf(r)})[t];p.classList.add(s,'struck');p.parentNode.mark(t,s)}
   const fx=$('.fx'),[x,y]=PART_AT[t],w=r.winner>=0?HIT[t]:MISS[t];
   fx.innerHTML=`<div class="sfx ${stateOf(r)}" style="left:${x}%;top:${y}%;--r:${(t*37%24)-12}deg"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${burst(13,50,33,7)}"/></svg><b>${r.winner?w:'EVEN'}</b></div>`;
-  const side4=open.length===b.at&&r.winner!==0;show.strike($('.stage'),r,side4);if(!calm()&&r.winner){const h=$('.stage .hero');h.classList.remove('lunge','reel');h.offsetWidth;h.classList.add(r.winner>0?'lunge':'reel')}if(side4)more.finish($('.stage'),b.win);if(r.winner<0||side4)shock();
+  const side4=open.length===b.at&&r.winner!==0;show.strike($('.stage'),g.mode==='side'?{...r,winner:-r.winner}:r,side4);if(!calm()&&r.winner){const h=$('.stage .hero');h.classList.remove('lunge','reel');h.offsetWidth;h.classList.add(r.winner>0!==(g.mode==='side')?'lunge':'reel')}if(side4)more.finish($('.stage'),b.win!==(g.mode==='side'));if(r.winner<0||side4)shock();
   if(!calm())$('.stage').animate(r.winner<0?[{transform:'translate(-7px,3px)'},{transform:'translate(6px,-3px)'},{transform:'translate(-3px,1px)'},{transform:'none'}]:[{transform:'scale(1.018)'},{transform:'none'}],{duration:220});
   say(`${TRAITS[t]}: ${r.value} against ${r.villain}. ${r.winner>0?'You win it':r.winner<0?'Villain wins it':'Tie'}.`);
   schedule(g);

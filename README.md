@@ -78,7 +78,9 @@ app/              the whole game; this is the only folder that gets published
   js/reader.js    the page-turning comic and the full result
   js/album.js     chemistry album and mission list
   js/dust.js      heroes turning to dust in The Snap
-  js/art.js       card pictures and the stitched fighter
+  js/art.js       card pictures
+  js/fighter.js   colours, lights and stacks the fighter
+  fighter/        one picture per part, shape and pose
   js/scene.js     live halftone villain scenes (WebGL)
   js/show.js      entrances, comic strikes and sound effects
   js/more.js      the finish, the result picture and the closer look at a card
@@ -100,7 +102,7 @@ tools/            local server, balance simulator, screenshots
 ```
 
 - **Balance:** `npm run sim` plays hundreds of thousands of battles with four kinds of simulated player, using the same rules code as the game.
-- **Art:** everything is drawn by code. Each character has an original cartoon picture, and the fighter's patterns come from the characters' names alone, so nothing gives away hidden ratings.
+- **Art:** everything is drawn by code. Each character has an original cartoon picture, and the fighter's shapes and colours come from the characters' names alone, so nothing gives away hidden ratings.
 
 ### Publishing
 
