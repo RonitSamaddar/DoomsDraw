@@ -11,8 +11,7 @@ export function parse(md){
   const villains=table(one),alt=table(two).map(({name,...a},i)=>{if(name!==villains[i].name)throw Error('second version '+name);return a});
   const heroes=[];for(const t of ['Brute','Speedster','Mystic','Fighter','Tech'])
     rows(sec('### '+t)).slice(1).forEach(r=>heroes.push({name:r[0],type:t,r:r.slice(1,8).map(Number),hint:r[8]}));
-  const st=rows(sec('## Fight stories')).slice(1).map(r=>[r[0],r[1],r[2]]);
-  return {villains,alt,heroes,lines:Object.fromEntries(st.map(r=>[r[0],{good:r[1],bad:r[2]}]))};
+  return {villains,alt,heroes};
 }
 const d=parse(md);
 heroesCheck();function heroesCheck(){if(d.heroes.length!==60||d.villains.length!==13||d.alt.length!==13)throw Error('count '+d.heroes.length)}
@@ -29,6 +28,5 @@ export const VILLAINS=[\n${d.villains.map(j).join(',\n')}\n];
 export const ALT=[\n${d.alt.map(j).join(',\n')}\n];
 // 0-12 are the first versions, 13-25 the second versions of the same villains
 export const FOES=[...VILLAINS,...ALT.map((a,i)=>({...VILLAINS[i],...a}))];
-export const LINES=${JSON.stringify(d.lines,null,1)};
 `);
 console.log('data.js written',d.heroes.length,'heroes',d.villains.length,'villains');

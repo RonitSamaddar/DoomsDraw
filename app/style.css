@@ -121,10 +121,6 @@ details>div{padding:0 14px 14px;display:grid;gap:10px;max-width:66ch}
 .sq{align-items:flex-end}.chips{display:flex;gap:3px;margin-bottom:7px}.chips i{width:17px;height:24px;border:2px solid var(--on);background:var(--tie);transform:skewX(-10deg)}.chips .won{background:var(--hot)}.chips .lost{background:var(--ink)}
 @media(prefers-color-scheme:dark){.chips i{border-color:var(--paper)}}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts .big{grid-column:1/-1}.run{font-weight:700;padding:4px 0}
-.story{margin:16px 0;display:grid;gap:7px;counter-reset:s}
-.story p{background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);padding:8px 12px;font-size:1.06rem;line-height:1.32;max-width:34em}
-.story p:nth-child(even){justify-self:end;margin-left:26px}.story p:nth-child(odd){margin-right:26px}.story p:last-child{background:var(--panel);color:#F4B73F;font-weight:700}
-@media(prefers-color-scheme:dark){.story p:last-child{border-color:var(--edge)}}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:0 0 16px}.facts dt{font-size:.92rem}.facts dd{font:700 1.18rem/1.1 BarlowC,sans-serif}
 .flyer{position:fixed;z-index:9;pointer-events:none;background:var(--paper);color:var(--ink);border:3px solid var(--ink);overflow:hidden;text-align:left}.flyer .pic{display:block;height:62%}.flyer i,.flyer .hint,.flyer b{display:none}
 /* entrances */
@@ -361,3 +357,28 @@ body{isolation:isolate}#app::before{content:"";position:fixed;inset:0;z-index:-1
 .table .play{position:relative;z-index:2}.table .villain h1,.table .villain .clue{position:relative;z-index:2}
 .table .ask h2,.table .based,.table .held{text-shadow:0 0 3px #12131F,0 0 7px #12131F,0 1px 0 #12131F}.table .slot:not(.has){background-color:#4A1520E6}
 :where(.table,.fight)>.bar{position:relative;z-index:3}
+
+/* The story as a comic strip */
+.strip{margin:20px 0 16px}.strip h2{font:400 clamp(1.7rem,7.4vw,2.5rem)/1.04 Anton,sans-serif;margin:0 0 10px;text-wrap:balance}
+.strip ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.strip li{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:224px;border:3px solid var(--ink);background:#161B30;overflow:hidden}
+.strip .wide{grid-column:1/-1;min-height:212px}
+.strip .pic{position:relative;flex:1 0 132px;overflow:hidden}.strip .wide .pic{flex-basis:146px}.strip .pic i{position:absolute;inset:0;overflow:hidden}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 22%}
+.strip .pv{object-position:62% 20%}
+/* one cut across the panel: whoever won the blow gets the bigger half */
+.strip .hit .a{clip-path:polygon(0 0,76% 0,56% 100%,0 100%)}.strip .hit .b{clip-path:polygon(calc(76% + 4px) 0,100% 0,100% 100%,calc(56% + 4px) 100%)}
+.strip .hit .a img{width:77%}.strip .hit .b img{left:55%;width:45%}
+.strip .even .a{clip-path:polygon(0 0,60% 0,42% 100%,0 100%)}.strip .even .b{clip-path:polygon(calc(60% + 4px) 0,100% 0,100% 100%,calc(42% + 4px) 100%)}.strip .even .a img{width:61%}.strip .even .b img{left:42%;width:58%}
+.strip .duo .a{clip-path:polygon(0 0,57% 0,45% 100%,0 100%)}.strip .duo .b{clip-path:polygon(calc(57% + 4px) 0,100% 0,100% 100%,calc(45% + 4px) 100%)}.strip .duo .a img{width:58%}.strip .duo .b img{left:44%;width:56%}
+.strip .pic{background:var(--ink)}
+.strip .won .b img,.strip .lost .b img,.strip .end.won img{filter:grayscale(1) contrast(1.05) brightness(.72)}
+.strip .end.won .a img{transform:rotate(5deg) scale(1.16)}.strip .end.lost .a img{transform:scale(1.35);transform-origin:62% 30%}
+.strip .pic:after{content:'';position:absolute;inset:0;background:radial-gradient(circle,#12131f 1.1px,transparent 1.5px) 0 0/6px 6px;-webkit-mask:linear-gradient(transparent 45%,#000);mask:linear-gradient(transparent 45%,#000);opacity:.55}
+.strip p{position:relative;margin:0;background:#F6EBDD;color:#12131F;border-top:3px solid #12131F;padding:8px 10px 9px;font-size:1rem;line-height:1.3;text-wrap:pretty}
+.strip .wide p{font-size:1.06rem;padding:9px 12px 10px}
+.strip .end p{background:#161B30;color:#F4B73F;font-weight:700}
+.strip .blow{position:absolute;top:0;left:0;z-index:1;background:#161B30;color:#F6EBDD;font:700 1.05rem/1 BarlowC,sans-serif;padding:5px 8px;border:solid #12131F;border-width:0 3px 3px 0}
+.strip .hit.won .blow,.strip .duo .blow{background:#A9CDE8;color:#12131F}
+@media(prefers-color-scheme:dark){.strip li{border-color:var(--edge)}}
+@media(min-width:900px){.strip li{min-height:270px}.strip .wide{min-height:270px}}

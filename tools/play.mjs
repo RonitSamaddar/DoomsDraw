@@ -10,7 +10,7 @@ await Promise.all([['phone',390,844],['desktop',1280,800]].flatMap(([n,w,h])=>['
     await p.locator('.card').nth(B[1]).click();await p.click(`.slot[data-v="${B[2]}"]`);L.push(`offered ${names.join(', ')}; took ${TRAITS[B[2]]} from ${names[B[1]]}`)};
   while(true){L.push(`vs ${await p.locator('.villain h1').textContent()}: ${await p.locator('.clue').textContent()}`);
     while(await p.locator('.table').count()){if(!upShot&&await p.locator('[data-do=keep]').count()){upShot=1;await p.locator('.card').nth(1).click();await p.waitForTimeout(500);await p.screenshot({path:`${out}/play-${n}-upgrade.png`});await p.locator('.card').nth(1).click()}await choose()}
-    if(fights++)await p.click('[data-do=skip]');await p.waitForSelector('.result',{timeout:30000});L.push(await p.locator('.head').innerText().then(x=>x.replace(/\n/g,', ')),await p.locator('.story').innerText().then(x=>x.replace(/\s*\n\s*/g,' ')));
+    if(fights++)await p.click('[data-do=skip]');await p.waitForSelector('.result',{timeout:30000});L.push(await p.locator('.head').innerText().then(x=>x.replace(/\n/g,', ')),await p.locator('.strip').innerText().then(x=>x.replace(/\s*\n\s*/g,' ')));
     if(!await p.locator('[data-do=next]').count())break;await p.click('[data-do=next]')}
   await p.waitForTimeout(900);await p.screenshot({path:`${out}/play-${n}-${m}.png`});L.push(`fights ${fights}, errors ${err.length} ${err}`);log.push(L.join('\n'));console.log(m,n,L.at(-3),'|',L.at(-1));await c.close()})));
 fs.writeFileSync('docs/play-log.md',log.sort().join('\n\n'));await b.close();s.close();

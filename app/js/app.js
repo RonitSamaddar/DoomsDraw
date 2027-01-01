@@ -1,5 +1,5 @@
 import {TRAITS,TRAIT_TYPE,MEANING,HEROES,VILLAINS,FOES} from './data.js';
-import {battle,story,possible} from './rules.js';
+import {battle,possible} from './rules.js';import {tell} from './story.js';import {strip,reveal as unroll} from './strip.js';
 import * as E from './engine.js';
 import * as store from './store.js';
 import {figure,heroPic,villainPic,burst,PART_AT} from './art.js';
@@ -90,7 +90,7 @@ function side(g){ // the number beside the grade: something to chase
 function best(g,b){const h=g.mode!=='gauntlet'&&E.hands(g);if(!h)return'';const n=possible(h,E.foe(g));
   return`<p class="could">${n<=b.won?`<b>${b.won} of 7</b> was the most your cards could win. You found it.`:`Your cards could have won <b>${n} of 7</b>.`}</p>`}
 function result(g){
-  const b=battle(g.picks,E.foe(g),g.wins),v=FOES[E.foe(g)],s=story(b,E.foe(g)),all=[0,1,2,3,4,5,6];
+  const b=battle(g.picks,E.foe(g),g.wins),v=FOES[E.foe(g)],s=tell(b,E.foe(g),g.mode==='gauntlet'?{run:{vi:g.vi,wins:g.wins,prev:g.log?.find(f=>f.vi===g.vi-1)?.picks}}:{hands:E.hands(g)}),all=[0,1,2,3,4,5,6];
   const more=g.mode==='gauntlet'&&b.win&&g.vi<VILLAINS.length-1,clear=g.mode==='gauntlet'&&b.win&&g.vi===VILLAINS.length-1;
   const head=clear?'All thirteen down':b.win?'You win':'You lose';
   const act=more?'<button class="big" data-do="next" data-k="next">Next villain</button>':`<button class="big" data-do="new" data-v="${g.mode}" data-k="again">Play again</button>`;
@@ -102,8 +102,8 @@ function result(g){
   ${best(g,b)}<p class="lesson"><b>${v.name}</b> was weak to <b>${PL[v.weak]}</b> this time, and strong against <b>${PL[v.strong]}</b>. ${used(g,v)}</p>
   <div class="acts three">${act}<button data-do="cover" data-k="cover">Picture</button><button data-do="copy" data-k="copy">${phoneShare()?'Share':'Copy'}</button><button data-do="exit" data-k="exit">Home</button></div>
   ${g.mode==='gauntlet'&&!more?`<p class="run">${clear?'You beat the whole gauntlet.':`Your run ends with ${g.wins} ${g.wins===1?'win':'wins'}.`}</p><div aria-hidden="true">${show.road(g.vi,g.vi+(b.win?1:0))}</div>${recap(g)}`:''}
+  ${strip(s,g.vi)}
   ${rowsHTML(b,all,v)}
-  <div class="story">${s.map(x=>`<p>${x}</p>`).join('')}</div>
   <dl class="facts"><div><dt>Best trait</dt><dd>${TRAITS[b.best]}, ${HEROES[g.picks[b.best]].name}</dd></div><div><dt>Weakest trait</dt><dd>${TRAITS[b.worst]}, ${HEROES[g.picks[b.worst]].name}</dd></div></dl>
   ${FOOT}</div></section>`;
 }
@@ -119,7 +119,7 @@ function render(){
   app.style.setProperty('--dusk',g?.mode==='gauntlet'&&s.screen!=='home'?(g.vi/(VILLAINS.length-1)*.92).toFixed(2):0);const lb=g?.phase==='battle'&&s.screen!=='home'?battle(g.picks,E.foe(g),g.wins):null,ld=lb?drama.lead(lb,g.shown):0;show.ambient(g&&s.screen!=='home'&&g.phase!=='result'?g.vi:null,layerOf(g,ld));lb?aura.enter($('.fight'),g.vi,ld):g&&s.screen!=='home'&&(g.phase==='draft'||g.phase==='upgrade')?aura.pick($('.table'),g.vi,g.phase==='upgrade'?7:g.picks.filter(x=>x!==null).length):aura.leave();const slotEl=$('.villain')||$('.poster');
   if(slotEl.dataset.scene===undefined)mount(slotEl,13,dark()?['#5E1B26','#0D0D16','#A9CDE8']:['#895559','#161B30','#A9CDE8']);
   else{const n=+slotEl.dataset.scene;mount(slotEl,n,['#64232D','#0E0E17',ACCENT[n]])}
-  if(first&&g?.phase==='result'&&s.screen!=='home'){setTimeout(()=>{if(store.game()===g&&$('.cover'))makeCover(g)},900);const b=battle(g.picks,E.foe(g),g.wins);b.win?show.play('win',.3):show.theme(g.vi);if(b.grade==='S'||b.win&&g.mode==='gauntlet'&&g.vi===VILLAINS.length-1)show.scraps($('.cover'))}
+  if(first&&g?.phase==='result'&&s.screen!=='home'){unroll(app);setTimeout(()=>{if(store.game()===g&&$('.cover'))makeCover(g)},900);const b=battle(g.picks,E.foe(g),g.wins);b.win?show.play('win',.3):show.theme(g.vi);if(b.grade==='S'||b.win&&g.mode==='gauntlet'&&g.vi===VILLAINS.length-1)show.scraps($('.cover'))}
   if(first){scrollTo(0,0);if(focus)app.focus({preventScroll:true})}
   else if(focus){const el=app.querySelector(`[data-k="${focus}"]:not(:disabled)`)||(focus.startsWith('slot')?$('.card'):null);el?.focus({preventScroll:true})}
   if(g&&s.screen!=='home'){if(g.phase==='battle'&&!facing)schedule(g);if(g.phase==='draft'||g.phase==='upgrade'){if(first||deal||g.sel!==null)say(promptText(g))}}

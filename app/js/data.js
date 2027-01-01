@@ -97,33 +97,3 @@ export const ALT=[
 ];
 // 0-12 are the first versions, 13-25 the second versions of the same villains
 export const FOES=[...VILLAINS,...ALT.map((a,i)=>({...VILLAINS[i],...a}))];
-export const LINES={
- "Strength": {
-  "good": "With {n}’s strength, your fighter throws {v} through three buildings.",
-  "bad": "But {n}’s strength isn’t enough, and your fighter loses every shoving match."
- },
- "Speed": {
-  "good": "With {n}’s speed, your fighter lands ten hits before {v} can blink.",
-  "bad": "But at {n}’s speed, your fighter is always half a step behind."
- },
- "Magic": {
-  "good": "With {n}’s magic, your fighter folds the air itself around {v}.",
-  "bad": "But {n}’s grasp of magic runs out, and the big spell fizzles."
- },
- "Combat": {
-  "good": "With {n}’s training, your fighter reads every move and answers with a clean hit.",
-  "bad": "But {n}’s fighting skill leaves gaps, and {v} finds all of them."
- },
- "Tech": {
-  "good": "With {n}’s tech, your fighter turns the whole street into a trap.",
-  "bad": "But {n}’s tech gives out at the worst moment."
- },
- "Intelligence": {
-  "good": "With {n}’s mind, your fighter spots the hole in the plan before {v} does.",
-  "bad": "But thinking like {n}, your fighter walks straight into the trap."
- },
- "Power": {
-  "good": "With {n}’s superpower unleashed, your fighter lights up the sky.",
-  "bad": "But {n} had little superpower to give, and it shows."
- }
-};

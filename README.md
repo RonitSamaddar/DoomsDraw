@@ -59,7 +59,7 @@ The game is plain HTML, CSS and JavaScript, with no framework, build step or ser
 
 ```
 app/              the whole game; this is the only folder that gets published
-  js/data.js      characters, villains and story lines
+  js/data.js      characters and villains
   js/rules.js     scoring and battles, with no screen or storage code
   js/engine.js    rounds, modes and turns
   js/store.js     saved progress
@@ -72,6 +72,9 @@ app/              the whole game; this is the only folder that gets published
   js/drama.js     face-off, momentum, last trait and ink wipe
   js/live.js      dragging cards and climbing numbers
   js/journey.js   the comic-strip guide
+  js/story.js     picks the lines and headline for each match's story
+  js/strip.js     draws the story as a comic strip
+  js/lines.js     every story line
   js/ambience.js  quiet background music for each villain
   js/effects.js   villain effects on screen: when and where they show
   js/scenes.js    what each villain does to the cards while you pick
