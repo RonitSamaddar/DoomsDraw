@@ -16,14 +16,14 @@ export function finish(stage,win){
 let big=null;export const closeLook=()=>{if(!big)return false;big.remove();big=null;return true};
 export function look(id){closeLook();big=document.createElement('div');big.className='look';big.setAttribute('role','dialog');big.setAttribute('aria-label',HEROES[id].name);big.innerHTML=`<div>${heroPic(id)}<b>${HEROES[id].name}</b><span>${HEROES[id].hint}</span></div>`;big.addEventListener('click',closeLook);document.body.append(big)}
 export function watch(app){let t=0,x=0,y=0,held=false;const stop=()=>{clearTimeout(t);t=0};
-  app.addEventListener('pointerdown',e=>{held=false;const c=e.target.closest('.card');if(!c||e.button)return;x=e.clientX;y=e.clientY;stop();t=setTimeout(()=>{held=true;look(+c.dataset.v)},380)});
+  app.addEventListener('pointerdown',e=>{held=false;const c=e.target.closest('.card');if(!c||e.button||c.dataset.v===undefined||c.closest('.masks'))return;x=e.clientX;y=e.clientY;stop();t=setTimeout(()=>{held=true;look(+c.dataset.v)},380)});
   addEventListener('pointermove',e=>{if(t&&Math.hypot(e.clientX-x,e.clientY-y)>10)stop()});
   for(const k of['pointerup','pointercancel'])addEventListener(k,()=>{stop();if(held)setTimeout(()=>{closeLook();held=false},60)});
   addEventListener('click',e=>{if(held){e.stopPropagation();e.preventDefault()}},true);addEventListener('keydown',e=>{if(e.key==='Escape')closeLook()});
   app.addEventListener('contextmenu',e=>{if(e.target.closest('.card'))e.preventDefault()})}
 // The result as a picture: 1080 x 1350, drawn here, never uploaded. It names no picks.
 const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
-export async function cover({root,vi,win,grade,won,lost,label}){
+export async function cover({root,vi,name,win,grade,won,lost,label}){
   await document.fonts.ready;const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),ink='#12131F',paper='#F6EBDD';
   const text=(t,px,py,size,fill,o={})=>{x.save();x.translate(px,py);x.rotate((o.r||0)*Math.PI/180);x.font=`${size}px ${o.f||'Anton'}`;x.textAlign=o.a||'left';x.lineJoin='round';if(o.w!==0){x.lineWidth=o.w||size*.13;x.strokeStyle=ink;x.strokeText(t,0,0)}x.fillStyle=fill;x.fillText(t,0,0);const w=x.measureText(t).width;x.restore();return w};
   x.fillStyle=win?'#5E1B26':'#161B30';x.fillRect(0,0,W,H);
@@ -38,6 +38,6 @@ export async function cover({root,vi,win,grade,won,lost,label}){
   x.save();x.translate(930,400);x.rotate(.15);x.beginPath();for(let i=0;i<32;i++){const R=(i%2?96:134)+(i*31%7-3)*2,a=i/16*Math.PI;x[i?'lineTo':'moveTo'](Math.cos(a)*R,Math.sin(a)*R)}x.closePath();x.fillStyle=win?'#F4B73F':'#70343C';x.fill();x.lineWidth=9;x.strokeStyle=ink;x.stroke();x.restore();text(grade,930,458,160,paper,{a:'center',r:8});
   text(win?'You win':'You lose',44,1092,190,paper,{r:-3});
   const tag=(t,px,py,size)=>{x.font=`700 ${size}px Barlow`;const w=x.measureText(t).width+44;x.fillStyle=paper;x.fillRect(px,py,w,size+30);x.lineWidth=6;x.strokeStyle=ink;x.strokeRect(px,py,w,size+30);x.fillStyle=ink;x.fillText(t,px+22,py+size+6)};
-  tag(`${won}–${lost} against ${VILLAINS[vi].name}`,44,1130,46);tag(label,44,262,32);
+  tag(`${won}–${lost} against ${name||VILLAINS[vi].name}`,44,1130,46);tag(label,44,262,32);
   x.fillStyle=ink;x.fillRect(0,1268,W,82);x.fillStyle=paper;x.font='700 32px Barlow';x.fillText(location.host,44,1320);x.textAlign='right';x.font='500 26px Barlow';x.fillText('Unofficial fan game based on Marvel characters',W-44,1318);
   return new Promise(r=>c.toBlob(r,'image/png'))}

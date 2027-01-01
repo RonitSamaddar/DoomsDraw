@@ -27,6 +27,13 @@ Every character has a hidden rating from 0 to 100 in each trait. Luck decides wh
 | --- | --- |
 | Solo | One draft against a random villain |
 | Gauntlet | Thirteen villains in a row. Upgrade your fighter between fights. One loss ends the run |
+| Double trouble | Two villains at once, each guarding some of the traits |
+| The Snap | Gather 14 heroes, lose seven, and build from the rest |
+| Doom's bargain | Strong cards, and a price for each |
+| Time loop | The same cards until you win, but Kang remembers |
+| Villain's side | You are the villain, and seven heroes are coming |
+
+Heroes who share history make each other stronger, so look for good pairs and fill your chemistry album. Missions earn stars and raise your rank. Every match ends with its own short comic.
 
 ## Put it on your phone
 
@@ -62,8 +69,15 @@ app/              the whole game; this is the only folder that gets published
   js/data.js      characters and villains
   js/rules.js     scoring and battles, with no screen or storage code
   js/engine.js    rounds, modes and turns
+  js/modes.js     special modes and Solo twists
+  js/missions.js  missions and ranks
   js/store.js     saved progress
   js/app.js       screens and input
+  js/home.js      home screen and its tabs
+  js/extra.js     screens for the special modes
+  js/reader.js    the page-turning comic and the full result
+  js/album.js     chemistry album and mission list
+  js/dust.js      heroes turning to dust in The Snap
   js/art.js       card pictures and the stitched fighter
   js/scene.js     live halftone villain scenes (WebGL)
   js/show.js      entrances, comic strikes and sound effects

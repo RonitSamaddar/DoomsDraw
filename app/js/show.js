@@ -6,9 +6,9 @@ import {ambience} from './ambience.js';
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const road=(vi,wins)=>`<div class="road">${VILLAINS.map((v,i)=>`<i class="${i<wins?'down':i===vi?'now':'next'}${i===wins-1?' last':''}">${villainPic(i)}</i>`).join('')}</div>`;
 let cur=null;const drop=skip=>{if(!cur)return;const c=cur;cur=null;if(skip!==false){hush();rise(1.2)}document.documentElement.classList.remove('intro-on');c.classList.add('go');setTimeout(()=>c.remove(),320)};
-export function entrance(g){
+export function entrance(g,note='',kick=''){
   if(calm())return;cur?.remove();const v=VILLAINS[g.vi],d=document.createElement('div'),run=g.mode==='gauntlet';d.className='intro';d.setAttribute('aria-hidden','true');
-  d.innerHTML=`${villainPic(g.vi)}<div class="slab"><span>${run?`Fight ${g.vi+1} of ${VILLAINS.length}`:'Your villain'}</span><b style="--len:${Math.max(...v.name.split(' ').map(w=>w.length))}">${v.name}</b></div>${run?road(g.vi,g.vi):''}`;
+  const dt=g.mode==='double';d.classList.toggle('both',dt);d.innerHTML=`${villainPic(g.vi)}${dt?villainPic(g.vb):''}<div class="slab"><span>${run?`Fight ${g.vi+1} of ${VILLAINS.length}`:kick||(dt?'Your villains':'Your villain')}</span><b style="--all:${Math.max(v.name.length,g.mode==='double'?VILLAINS[g.vb].name.length:0)};--len:${Math.max(...v.name.split(' ').map(w=>w.length))}">${v.name}${dt?`<br>${VILLAINS[g.vb].name}`:''}</b>${note?`<em>${note}</em>`:''}</div>${run?road(g.vi,g.vi):''}`;
   d.addEventListener('pointerdown',drop);document.body.append(d);document.documentElement.classList.add('intro-on');cur=d;theme(g.vi);play('slam',.95);setTimeout(()=>cur===d&&drop(false),3000);
 }
 export const endEntrance=()=>{drop();hush(1.6)};addEventListener('keydown',drop);

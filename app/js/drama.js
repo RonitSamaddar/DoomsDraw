@@ -7,12 +7,12 @@ const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let off=null;export const facing=()=>!!off;
 export function faceoff(g,done){
   if(calm())return false;off?.end(true);const v=VILLAINS[g.vi],d=document.createElement('div');d.className='vs';d.setAttribute('aria-hidden','true');
-  d.innerHTML=`<div class="vs-them"><div>${villainPic(g.vi)}</div><b style="--len:${Math.max(...v.name.split(' ').map(w=>w.length))}">${v.name}</b></div><div class="vs-you"><div>${figure(g.picks)}</div><b>Your fighter</b></div><div class="vs-mark"><svg viewBox="0 0 100 100"><path d="${burst()}"/></svg><b>VS</b></div>`;
+  d.innerHTML=`<div class="vs-them ${g.mode==='double'?'both':''}"><div>${villainPic(g.vi)}${g.mode==='double'?villainPic(g.vb):''}</div><b style="--all:${Math.max(v.name.length,g.mode==='double'?VILLAINS[g.vb].name.length:0)};--len:${Math.max(...v.name.split(' ').map(w=>w.length))}">${v.name}${g.mode==='double'?`<br>${VILLAINS[g.vb].name}`:''}</b></div><div class="vs-you"><div>${figure(g.picks)}</div><b>${g.mode==='side'?'Their team':'Your fighter'}</b></div><div class="vs-mark"><svg viewBox="0 0 100 100"><path d="${burst()}"/></svg><b>VS</b></div>`;
   const me={end(quiet){if(off!==me)return;off=null;clearTimeout(t);removeEventListener('keydown',me.key);d.classList.add('go');setTimeout(()=>d.remove(),300);if(!quiet)done()},key:()=>me.end()};
   off=me;document.body.append(d);d.addEventListener('pointerdown',()=>me.end());addEventListener('keydown',me.key);play('slam',.42);const t=setTimeout(()=>me.end(),2100);return true}
 export const dropFace=()=>off?.end(true);
 // Three traits won, one left: that trait decides everything.
-export const deciding=(b,shown)=>shown===6&&b.order.slice(0,6).filter(t=>b.rows[t].winner>0).length===3;
+export const deciding=(b,shown)=>shown===6&&b.at===7&&(b.heavy!==undefined||b.order.slice(0,6).filter(t=>b.rows[t].winner>0).length===3);
 export function lastTrait(stage,t){if(calm())return;stage.classList.add('last');stage.querySelector('.last-word')?.remove();const d=document.createElement('div');d.className='last-word';d.setAttribute('aria-hidden','true');d.innerHTML=`<span>Everything on</span><b>${TRAITS[t]}</b>`;stage.append(d);for(const a of[.15,.95,1.75])play('beat',a)}
 export const lastOver=stage=>{stage.classList.remove('last');stage.querySelector('.last-word')?.remove()};
 // Momentum: whoever is ahead takes over the picture.
