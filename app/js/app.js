@@ -8,7 +8,7 @@ import * as show from './show.js';
 import * as more from './more.js';
 import * as drama from './drama.js';
 import * as feel from './live.js';
-import {guide} from './journey.js';
+import {guide,opening} from './journey.js';
 import * as aura from './effects.js';
 const app=document.getElementById('app'),live=document.getElementById('live'),$=(s,e=app)=>e.querySelector(s);
 const phoneShare=()=>!!navigator.share&&matchMedia('(pointer:coarse)').matches,COPY=()=>phoneShare()?'Share result':'Copy result';
@@ -179,6 +179,7 @@ app.addEventListener('click',e=>{
   if(d==='modes'){const at=b.getBoundingClientRect().top;modes=!modes;arm='';show.play('deal');render();unfold(at);return}
   if(d==='sound'){snd.click();render();return}
   if(d==='quick'){store.act(s=>{s.quick=s.quick?0:1});render();return}
+  if(d==='guide'){store.act(s=>{s.noguide=s.noguide?0:1});render();return}
   if(d==='erase'){if(arm!=='erase'){arm='erase';render();return}arm='';store.act(s=>{for(const k of Object.keys(s))delete s[k];Object.assign(s,E.fresh());Q.ready(s,seed())});render();return}
   if(d==='album')return album(store.state(),store.game()?.found||[]);
   if(d==='swap')store.act(s=>Q.swap(s,v));
@@ -210,4 +211,8 @@ const snd=document.getElementById('sound'),mark=()=>snd.setAttribute('aria-press
 snd.addEventListener('click',()=>{const s=store.state(),g=s.screen==='home'?null:s.games[s.screen];show.toggleSound(g&&!E.done(g)&&(g.phase==='draft'||g.phase==='upgrade')?g.vi:null);if(g&&g.phase!=='result')show.ambient(g.vi,layerOf(g,0));mark()});
 const dropOn=(h,t)=>{const g=store.game();if(!g||(g.sel!==h&&!store.move(E.select,h))){render();return}if(store.move(E.place,t)){show.play('place');freshPart=t}render()};
 store.load();if(!store.state().quests)store.act(s=>Q.ready(s,seed()));more.watch(app);feel.drag(app,dropOn);render();
-if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='new'&&store.state().screen==='home')location.reload()})}
+// How to play opens with the game: once per opening, only on Home, until it is turned off.
+let stale=false;const seen=()=>{try{if(sessionStorage['doomsdraw.guide'])return true;sessionStorage['doomsdraw.guide']=1}catch{}return false};
+if(store.state().screen==='home'&&!store.state().noguide&&!seen()){const d=book.read(opening(),{label:'How to play',cls:'opening',last:'Start playing',sound:()=>show.play('deal'),extra:'<label class="keep"><input type="checkbox" checked> Show this each time I open the game</label>'});
+  d.querySelector('.keep input').addEventListener('change',e=>store.act(s=>{s.noguide=e.target.checked?0:1}));d.addEventListener('close',()=>{if(stale)location.reload();else{if(store.state().screen==='home')render();$('[data-k=open-solo]')?.focus({preventScroll:true})}})}
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='new'&&store.state().screen==='home'){if(document.querySelector('.opening'))stale=true;else location.reload()}})}

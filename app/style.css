@@ -572,3 +572,20 @@ button.card,.tile:is(button){box-shadow:var(--raise)}button.card.offer{box-shado
 .raider .card{background:var(--info);color:#F6EBDD;border:0;transform:none}.raider .pic{border:0}.wall{background:var(--info);border:0}.wall li,.wall .set{background:none;color:#F6EBDD;border-color:#F6EBDD26}.wall .now{background:#2B3048;color:#F4B73F}
 /* Double trouble: words stay clear of the small face */
 @media(min-height:760px){.slot .guard~span{padding-right:24px}}
+
+/* How to play, opening with the game: the comic reader with its own panels */
+.opening .op{container-type:size;background:#161B30}.opening .op img{object-position:50% 20%}.opening .op .fighter{position:absolute}
+.opening p{display:flex;align-items:center}.opening p b{display:block;font:400 clamp(1.5rem,6.2vw,2rem)/1.1 Anton,sans-serif;margin-bottom:4px}
+.opening em{position:absolute;z-index:1;font:400 min(62cqh,58cqw)/1 Anton,sans-serif;color:#F4B73F;-webkit-text-stroke:12px #12131F;paint-order:stroke fill}
+.o1 em{left:6cqw;bottom:5cqh;font-size:min(50cqh,46cqw);animation:g-nod 2.4s ease-in-out infinite alternate}
+.o-card{position:absolute;box-sizing:border-box;--w:min(32cqw,54cqh);width:var(--w);height:calc(var(--w)*1.36);left:calc(50cqw - var(--w)/2);top:calc(54cqh - var(--w)*.68);border:3px solid #12131F;background:#F6EBDD;overflow:hidden;box-shadow:0 5px 0 #12131F}
+.opening .o-card img{inset:0 0 auto;height:80%;object-position:60% 22%}.o-card b{position:absolute;inset:auto 0 0;height:20%;display:grid;place-items:center;color:#12131F;font:700 calc(var(--w)*.115)/1 BarlowC,sans-serif;border-top:3px solid #12131F}
+.opening .o2{background:#F4B73F}.o2 .o-card:first-child{translate:calc(var(--w)*-.95) 0;rotate:-7deg}.o2 .o-card:nth-child(2){translate:calc(var(--w)*.95) 0;rotate:7deg}.o2 .up{animation:o-lift 2.8s ease-in-out infinite}@keyframes o-lift{0%,25%,100%{transform:none}50%,80%{transform:translateY(-6%) scale(1.14)}}
+.opening .o3{background:#5E1B26}.o3 .o-card{--w:min(44cqw,62cqh);left:6cqw;top:calc(50cqh - var(--w)*.68);rotate:-4deg}.o3 .o-t{position:absolute;right:5cqw;top:0;bottom:0;width:40cqw;margin:0;padding:0;display:grid;align-content:center;gap:min(3cqh,14px)}.o3 .o-t span{border:3px dashed #F6EBDD80;background:#161B30;color:#F6EBDD;padding:min(3cqh,14px) 10px;font:700 clamp(1rem,7cqh,1.5rem)/1 BarlowC,sans-serif}.o3 .o-t .on{background:#F4B73F;color:#12131F;border:3px solid #12131F;animation:o-pulse 1.4s ease-in-out infinite alternate}@keyframes o-pulse{to{transform:translateX(-5%)}}
+.opening .o4 .vpic{filter:grayscale(1) brightness(.5)}.opening .o4 .fighter{height:96cqh;width:auto;right:2cqw;bottom:0}.o4 em{left:6cqw;top:12cqh;font-size:min(44cqh,38cqw)}.o4 small{display:block;font:700 .32em/1.1 BarlowC,sans-serif;color:#F6EBDD;-webkit-text-stroke:7px #12131F}
+.o-slice{position:absolute;top:0;bottom:0;width:24cqw;overflow:hidden;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)}.o-slice:nth-child(1){left:-2cqw}.o-slice:nth-child(2){left:18cqw}.o-slice:nth-child(3){left:38cqw}.o-slice:nth-child(4){left:58cqw}.o-slice:nth-child(5){left:78cqw}
+.keep{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 12px;font:600 1rem/1.2 Barlow,sans-serif;cursor:pointer}.keep input{width:24px;height:24px;margin:0;accent-color:#F4B73F;flex:none}
+.opening footer{padding-top:2px}.opening footer .big{min-width:128px}
+@media(max-height:480px) and (orientation:landscape){.opening .keep{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.opening .op *{animation:none!important}}
+/* nothing behind a full-screen comic scrolls or keeps a scrollbar */html:has(dialog.reader[open]){overflow:hidden}
