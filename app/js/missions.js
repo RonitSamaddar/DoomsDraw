@@ -12,9 +12,9 @@ export const TEAMS={
 const has=(p,t)=>p.filter(h=>TEAMS[t].includes(h)).length,won=(b,...t)=>t.every(n=>b.rows[TRAITS.indexOf(n)].winner>0);
 // n: how many times it must happen. ok: did this match count? x is {mode,b,g,picks,pairs}
 export const POOL=[
-  {k:'solo3',t:'Win 3 Solo matches',n:3,s:1,ok:x=>x.mode==='solo'&&x.b.win},
-  {k:'row2',t:'Win 2 Solo matches in a row',n:1,s:1,ok:x=>x.mode==='solo'&&x.b.win&&x.g.streak>=2},
-  {k:'row4',t:'Win 4 Solo matches in a row',n:1,s:3,ok:x=>x.mode==='solo'&&x.b.win&&x.g.streak>=4},
+  {k:'solo3',t:'Win 3 matches in Fight',n:3,s:1,ok:x=>x.mode==='solo'&&x.b.win},
+  {k:'row2',t:'Win 2 matches in a row in Fight',n:1,s:1,ok:x=>x.mode==='solo'&&x.b.win&&x.g.streak>=2},
+  {k:'row4',t:'Win 4 matches in a row in Fight',n:1,s:3,ok:x=>x.mode==='solo'&&x.b.win&&x.g.streak>=4},
   {k:'noroll',t:'Win without using your reroll',n:1,s:1,ok:x=>/solo|double|deal/.test(x.mode)&&x.b.win&&!!x.g.reroll},
   {k:'av3',t:'Win with 3 Avengers in your fighter',n:1,s:1,ok:x=>x.b.win&&has(x.picks,'Avengers')>=3},
   {k:'gu2',t:'Win with 2 Guardians of the Galaxy',n:1,s:2,ok:x=>x.b.win&&has(x.picks,'Guardians')>=2},
@@ -40,7 +40,7 @@ export const POOL=[
   {k:'nodeal',t:'Beat Doom without taking his offers',n:1,s:3,ok:x=>x.mode==='deal'&&x.b.win&&!x.g.taken.length},
   {k:'loop',t:'Break the time loop within 4 tries',n:1,s:2,ok:x=>x.mode==='loop'&&x.b.win&&x.g.loop<5},
   {k:'side',t:'Win as the villain',n:1,s:1,ok:x=>x.mode==='side'&&x.b.win},
-  {k:'twist',t:'Win 2 Solo matches with a twist',n:2,s:1,ok:x=>x.mode==='solo'&&!!x.g.tw&&x.b.win}];
+  {k:'twist',t:'Win 2 matches with a twist in Fight',n:2,s:1,ok:x=>x.mode==='solo'&&!!x.g.tw&&x.b.win}];
 export const byKey=k=>POOL.find(m=>m.k===k);
 export const RANKS=[[0,'Recruit'],[5,'Scout'],[12,'Agent'],[22,'Defender'],[35,'Champion'],[55,'Legend']];
 export const rankOf=s=>{const i=RANKS.findLastIndex(r=>s>=r[0]);return{name:RANKS[i][1],next:RANKS[i+1]?.[0]??null,nextName:RANKS[i+1]?.[1]}};

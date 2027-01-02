@@ -25,8 +25,8 @@ Every character has a hidden rating from 0 to 100 in each trait. Luck decides wh
 
 | Mode | What it is |
 | --- | --- |
-| Solo | One draft against a random villain |
-| Gauntlet | Thirteen villains in a row. Upgrade your fighter between fights. One loss ends the run |
+| Fight | One draft against a random villain |
+| Gauntlet | Thirteen villains in a row. Upgrade your fighter between villains. One loss ends the run |
 | Double trouble | Two villains at once, each guarding some of the traits |
 | The Snap | Gather 14 heroes, lose seven, and build from the rest |
 | Doom's bargain | Strong cards, and a price for each |
@@ -69,7 +69,7 @@ app/              the whole game; this is the only folder that gets published
   js/data.js      characters and villains
   js/rules.js     scoring and battles, with no screen or storage code
   js/engine.js    rounds, modes and turns
-  js/modes.js     special modes and Solo twists
+  js/modes.js     special modes and Fight twists
   js/missions.js  missions and ranks
   js/store.js     saved progress
   js/app.js       screens and input

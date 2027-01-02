@@ -12,7 +12,7 @@ import {guide} from './journey.js';
 import * as aura from './effects.js';
 const app=document.getElementById('app'),live=document.getElementById('live'),$=(s,e=app)=>e.querySelector(s);
 const phoneShare=()=>!!navigator.share&&matchMedia('(pointer:coarse)').matches,COPY=()=>phoneShare()?'Share result':'Copy result';
-const MODE={solo:'Solo',gauntlet:'Gauntlet',double:'Double trouble',...X.NAMES};
+const MODE={solo:'Fight',gauntlet:'Gauntlet',double:'Double trouble',...X.NAMES};
 const duel=g=>g.mode==='double',foeName=g=>foeOf(E.foe(g)).name;
 const seed=()=>{const a=new Uint32Array(2);crypto.getRandomValues(a);return a[0].toString(36)+a[1].toString(36)};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,28 +22,19 @@ const say=t=>{live.textContent='';requestAnimationFrame(()=>live.textContent=t)}
 
 const TRAIT_LIST=`<dl class="traits">${TRAITS.map((t,i)=>`<div><dt>${t}</dt><dd>${MEANING[i]}</dd></div>`).join('')}</dl>`;
 const HELP=()=>`${guide()}${TRAIT_LIST}`;
-const SCORING=`<p>All 7 traits are compared with the villain’s ratings. You need to win at least 4 out of 7 traits. A tie counts for neither side.</p><p>Winning 6 or 7 traits is an S, 5 is an A and 4 is a B. If you lose, 3 is a C and fewer is a D.</p><p>Each villain is weak to one kind of hero and strong against another. The clue hints at both, and the result shows you what they were. A villain’s weakness can change from game to game, and so does the clue.</p><p>Some heroes have history with each other. When both are in your fighter, each gets +${BOOST} in the trait you took from them. Having more than one partner doesn’t add more. A linked face on a card means they know someone you already picked. Once a pair has shared a fighter, it’s in your chemistry album.</p><p>In Double trouble two villains split the seven traits between them. The small face on each trait shows who guards it, and only that villain’s weakness counts there. You still need 4 of 7.</p><p>Some Solo matches come with a twist, one changed rule shown under the clue.</p><p><b>The Snap:</b> take two heroes from every four until you have 14, hide one, and build from the seven left. <b>Doom’s bargain:</b> twice in a match he offers a card with its rating showing, for a price. <b>Time loop:</b> you get the same cards until you win, but Kang guards the two traits you won by most. <b>Villain’s side:</b> heroes come one at a time, and you choose which of your seven numbers meets each one.</p><p>Missions earn stars, and stars raise your rank. Swap any you don’t like.</p><p>Your Solo streak grows with every win in a row. Losing, or dropping a Solo draft, ends it.</p><p>In the gauntlet your fighter carries over. After each win you see the next clue, then two new draws of 3. Pick 1 from each to replace a trait of your choice, or keep your fighter as is.</p>`;
+const SCORING=`<p>All 7 traits are compared with the villain’s ratings. You need to win at least 4 out of 7 traits. A tie counts for neither side.</p><p>Winning 6 or 7 traits is an S, 5 is an A and 4 is a B. If you lose, 3 is a C and fewer is a D.</p><p>Each villain is weak to one kind of hero and strong against another. The clue hints at both, and the result shows you what they were. A villain’s weakness can change from game to game, and so does the clue.</p><p>Some heroes have history with each other. When both are in your fighter, each gets +${BOOST} in the trait you took from them. Having more than one partner doesn’t add more. A linked face on a card means they know someone you already picked. Once a pair has shared a fighter, it’s in your chemistry album.</p><p>In Double trouble two villains split the seven traits between them. The small face on each trait shows who guards it, and only that villain’s weakness counts there. You still need 4 of 7.</p><p>Some Fight matches come with a twist, one changed rule shown under the clue.</p><p><b>The Snap:</b> take two heroes from every four until you have 14, hide one, and build from the seven left. <b>Doom’s bargain:</b> twice in a match he offers a card with its rating showing, for a price. <b>Time loop:</b> you get the same cards until you win, but Kang guards the two traits you won by most. <b>Villain’s side:</b> heroes come one at a time, and you choose which of your seven numbers meets each one.</p><p>Missions earn stars, and stars raise your rank. Swap any you don’t like.</p><p>Your Fight streak grows with every win in a row. Losing, or dropping a Fight draft, ends it.</p><p>In the gauntlet your fighter carries over. After each win you see the next clue, then two new draws of 3. Pick 1 from each to replace a trait of your choice, or keep your fighter as is.</p>`;
 
-const where=g=>X.spot(g)?X.spot(g):g.phase==='draft'?`round ${g.picks.filter(x=>x!==null).length+1} of 7`:g.mode==='gauntlet'?`fight ${g.vi+1} of ${VILLAINS.length}`:'the fight';
-function modeButton(m,s){
-  const g=s.games[m],go=E.unfinished(g)?g:null;
-  let sub={solo:'One draft against a random villain',gauntlet:'Thirteen villains. Lose once and it’s over',double:'Two villains at once. Each guards part of the fight',...X.SUBS}[m],verb='';
-  if(go){verb='Continue';sub=m==='gauntlet'&&g.phase!=='draft'?`Fight ${g.vi+1} of ${VILLAINS.length}`:where(g)[0].toUpperCase()+where(g).slice(1)}
-  const run=m==='solo'?s.stats.streak||0:0;
-  if(run>1)sub+=`<em class="run-on">${run} wins in a row</em>`;
-  const n=m==='gauntlet'?`<span class="pips" aria-hidden="true">${VILLAINS.map((_,i)=>`<i class="${go&&i<g.wins?'on':i<s.stats.bestRun?'was':''}"></i>`).join('')}</span>`:'';
-  const pic=X.SPECIAL.includes(m)?`<i class="mp" aria-hidden="true">${villainPic(X.hostOf(m,go))}</i>`:'';return`<div class="mode m-${m} ${pic?'sp':''}"><button data-do="open" data-v="${m}" data-k="open-${m}">${pic}<b>${verb?`<em>${verb}</em> `:''}${MODE[m]}</b><span>${sub}</span>${n}</button>${go?`<button class="again" data-do="new" data-v="${m}" data-k="new-${m}">${arm===m?(m==='solo'&&s.stats.streak&&g.phase==='draft'?'Tap again to drop it and end your streak':'Tap again to drop this one'):'Start new'}</button>`:''}</div>`;
-}
+const where=g=>X.spot(g)?X.spot(g):g.phase==='draft'?`round ${g.picks.filter(x=>x!==null).length+1} of 7`:g.mode==='gauntlet'?`villain ${g.vi+1} of ${VILLAINS.length}`:'the Clash';
 let poster=[];const rollPoster=()=>{const u=new Set();while(u.size<7)u.add(Math.floor(Math.random()*60));poster=[...u]};rollPoster();
-let tab='play';
+let tab='play',modes=false;
 function home(s){
   if(!s.quests)Q.ready(s,seed());const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches;
-  return hq(s,{tab,arm,poster,MODE,modeButton,help:HELP(),scoring:SCORING,
+  return hq(s,{tab,arm,poster,MODE,where,modes,help:HELP(),scoring:SCORING,
     notes:`${store.notice?`<p class="note" role="status">${store.notice}</p>`:''}${store.blocked?`<p class="note" role="status">Your browser is blocking storage. You can still play, but progress can’t be saved.</p>`:''}`,
     ios:ios?'<p class="tip"><b>Keep it on your iPhone.</b> In Safari, tap Share, then Add to Home Screen. Progress is saved separately there, so add it before you start.</p>':''});
 }
 const FOOT='<p class="based">Unofficial fan game based on Marvel characters</p>';
-const top=g=>`<header class="bar"><span>${MODE[g.mode]}${g.mode==='gauntlet'?` <i>fight ${g.vi+1} of ${VILLAINS.length}</i>`:''}</span><button data-do="exit" data-k="exit">Save and exit</button></header>`;
+const top=g=>`<header class="bar"><span>${MODE[g.mode]}${g.mode==='gauntlet'?` <i>villain ${g.vi+1} of ${VILLAINS.length}</i>`:''}</span><button data-do="exit" data-k="exit">Save and exit</button></header>`;
 const sizeOf=n=>`--len:${Math.max(...n.split(' ').map(w=>w.length))}`;
 const near=(g,back)=>g.phase==='draft'?(1+.05*Math.max(0,g.picks.filter(x=>x!==null).length-back)).toFixed(2):1;
 const pair2=g=>`<div class="villain both" data-scene="${g.vi}">${[g.vi,g.vb].map((v,i)=>`<div class="half">${villainPic(v)}<h1 style="${sizeOf(VILLAINS[v].name)}">${VILLAINS[v].name}</h1><p class="clue">${FOES[foeOf(E.foe(g))[i?'b':'a']].clue}</p></div>`).join('')}</div>`;
@@ -101,7 +92,7 @@ function result(g){
   const act=g.mode==='loop'&&!b.win?'<button class="big" data-do="loop" data-k="next">Go round again</button>':more?'<button class="big" data-do="next" data-k="next">Next villain</button>':`<button class="big" data-do="new" data-v="${g.mode}" data-k="again">Play again</button>`;
   const news=[...(g.quests||[]).filter(q=>q.done).map(q=>`<b>Mission complete:</b> ${Q.byKey(q.k).t}`),...(g.mode==='gauntlet'&&!more?[clear?'You beat the whole gauntlet.':`Your run ends with ${g.wins} ${g.wins===1?'win':'wins'}.`]:[]),...(g.mode==='loop'?[b.win?`You broke the loop on try ${g.loop}.`:M.learns(b).length?`Kang will guard ${list(M.learns(b).map(t=>TRAITS[t]))} next time.`:'Kang learned nothing from that one.']:[]),...(g.found?.length?[`<b>${g.found.length} new ${g.found.length===1?'pair':'pairs'}</b> in your album`]:[]),...(duel(g)||g.mode==='side'?[]:[`<b>${v.name}</b> was weak to <b>${PL[v.weak]}</b> this time.`])];
   const sd=side(g);
-  return`<section class="screen result rs ${b.win?'win':'loss'}"><div class="cover"><div class="villain ${duel(g)?'both':''}" data-scene="${g.vi}">${villainPic(g.vi)}${duel(g)?villainPic(g.vb):''}</div><div class="mast"><span aria-hidden="true">DoomsDraw</span><small>${MODE[g.mode]}${g.mode==='gauntlet'?`, fight ${g.vi+1} of ${VILLAINS.length}`:''}</small></div>
+  return`<section class="screen result rs ${b.win?'win':'loss'}"><div class="cover"><div class="villain ${duel(g)?'both':''}" data-scene="${g.vi}">${villainPic(g.vi)}${duel(g)?villainPic(g.vb):''}</div><div class="mast"><span aria-hidden="true">DoomsDraw</span><small>${MODE[g.mode]}${g.mode==='gauntlet'?`, villain ${g.vi+1} of ${VILLAINS.length}`:''}</small></div>
    <div class="hero">${figure(g.picks,{states:theirs(g,statesFor(b,all)),lit:LIGHT[g.vi],pose:b.win!==(g.mode==='side')?1:2,label:'Your finished fighter'})}</div>
    <div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="${burst()}"/></svg><b>${b.grade}</b></div>
    <div class="head"><h1>${head}</h1><p>${g.mode==='side'?`${b.won}–${b.lost} as ${F.name}`:`${b.won}–${b.lost} against ${F.name}`}</p></div></div>
@@ -116,7 +107,7 @@ function fullResult(g){const b=E.outcome(g),F=foeOf(E.foe(g)),v=FOES[F.guard[0]]
   ${g.mode==='gauntlet'&&!more?`<p class="run">${clear?'You beat the whole gauntlet.':`Your run ends with ${g.wins} ${g.wins===1?'win':'wins'}.`}</p><div aria-hidden="true">${show.road(g.vi,g.vi+(b.win?1:0))}</div>${recap(g)}`:''}
   ${rowsHTML(b,all,duel(g)?t=>FOES[F.guard[t]]:v)}
   <dl class="facts"><div><dt>Best trait</dt><dd>${TRAITS[b.best]}, ${HEROES[g.picks[b.best]].name}</dd></div><div><dt>Weakest trait</dt><dd>${TRAITS[b.worst]}, ${HEROES[g.picks[b.worst]].name}</dd></div></dl>`}
-function shareText(g){const b=E.outcome(g);return`DoomsDraw ${MODE[g.mode]}${g.mode==='gauntlet'?` fight ${g.vi+1}/${VILLAINS.length}`:''}\n${foeName(g)}: ${b.win?'won':'lost'} ${b.won}–${b.lost}\nGrade ${b.grade}${g.mode!=='gauntlet'&&side(g)?.[0]>1&&b.win?` · ${side(g).join(' ')}`:''}\n${b.rows.map(r=>r.winner>0?'🟨':r.winner<0?'🟪':'⬜').join('')}`}
+function shareText(g){const b=E.outcome(g);return`DoomsDraw ${MODE[g.mode]}${g.mode==='gauntlet'?` villain ${g.vi+1}/${VILLAINS.length}`:''}\n${foeName(g)}: ${b.win?'won':'lost'} ${b.won}–${b.lost}\nGrade ${b.grade}${g.mode!=='gauntlet'&&side(g)?.[0]>1&&b.win?` · ${side(g).join(' ')}`:''}\n${b.rows.map(r=>r.winner>0?'🟨':r.winner<0?'🟪':'⬜').join('')}`}
 
 function render(){
   clearTimeout(timer);const s=store.state();let g=s.games[s.screen];
@@ -129,7 +120,7 @@ function render(){
   const open=document.querySelector('dialog.stage');if(!telling)open?.close();else if(!open)book.read(storyOf(g),{sound:()=>show.play('deal'),done:()=>{if(store.game()?.tell){store.move(E.told);render()}}});
   ash.stop();if(g?.phase==='dust'&&s.screen!=='home'&&!calm())ash.blow($('.dusted'));
   app.style.setProperty('--dusk',g?.mode==='gauntlet'&&s.screen!=='home'?(g.vi/(VILLAINS.length-1)*.92).toFixed(2):0);const lb=g?.phase==='battle'&&s.screen!=='home'?E.outcome(g):null,ld=lb?drama.lead(lb,g.shown):0;show.ambient(g&&s.screen!=='home'&&g.phase!=='result'?g.vi:null,layerOf(g,ld));lb?aura.enter($('.fight'),g.vi,ld):g&&s.screen!=='home'&&(g.phase==='draft'||g.phase==='upgrade')?aura.pick($('.table'),g.vi,g.phase==='upgrade'?7:g.picks.filter(x=>x!==null).length):aura.leave();const slotEl=$('.villain')||$('.hq-art');
-  if(!slotEl);else if(slotEl.dataset.scene===undefined)mount(slotEl,13,dark()?['#5E1B26','#0D0D16','#A9CDE8']:['#895559','#161B30','#A9CDE8']);
+  if(!slotEl);else if(slotEl.dataset.scene===undefined)mount(slotEl,13,dark()?['#35131B','#080910','#50677C']:['#4E222A','#0E1120','#587186']);
   else{const n=+slotEl.dataset.scene;mount(slotEl,n,['#64232D','#0E0E17',ACCENT[n]])}
   if(first&&g?.phase==='result'&&!telling&&s.screen!=='home'){setTimeout(()=>{if(store.game()===g&&$('.cover'))makeCover(g)},900);const b=E.outcome(g);b.win?show.play('win',.3):show.theme(g.vi);if(b.grade==='S'||b.win&&g.mode==='gauntlet'&&g.vi===VILLAINS.length-1)show.scraps($('.cover'))}
   if(first){scrollTo(0,0);if(focus)app.focus({preventScroll:true})}
@@ -169,7 +160,7 @@ function fly(card,t){                                 // state is already saved;
   setTimeout(()=>c.remove(),600);
 }
 let made=null; // drawn as soon as the result shows, so the phone's share menu can open straight from the tap
-const makeCover=g=>{const b=E.outcome(g),k=g.id+g.vi;if(made?.k===k)return made.p;made={k,p:more.cover({root:$('.cover'),vi:g.vi,name:foeName(g),win:b.win,grade:b.grade,won:b.won,lost:b.lost,label:MODE[g.mode]+(g.mode==='gauntlet'?`, fight ${g.vi+1} of ${VILLAINS.length}`:'')})};made.p.catch(()=>{made=null});return made.p};
+const makeCover=g=>{const b=E.outcome(g),k=g.id+g.vi;if(made?.k===k)return made.p;made={k,p:more.cover({root:$('.cover'),vi:g.vi,name:foeName(g),win:b.win,grade:b.grade,won:b.won,lost:b.lost,label:MODE[g.mode]+(g.mode==='gauntlet'?`, villain ${g.vi+1} of ${VILLAINS.length}`:'')})};made.p.catch(()=>{made=null});return made.p};
 async function picture(btn){const done=t=>{btn.textContent=t;say(t);setTimeout(()=>{if(btn.isConnected)btn.textContent='Picture'},1800)};
   try{const blob=await makeCover(store.game()),file=new File([blob],'doomsdraw.png',{type:'image/png'});if(phoneShare()&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')throw e}return}
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='doomsdraw.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);done('Saved')}catch{done('Couldn’t save')}}
@@ -177,19 +168,22 @@ async function copy(btn){
   const txt=shareText(store.game())+'\n'+location.origin;let ok=false;if(phoneShare())try{return await navigator.share({text:txt})}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(txt);ok=true}catch{const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove();btn.focus()}
   btn.textContent=ok?'Copied':'Couldn’t copy';say(ok?'Result copied':'Couldn’t copy the result');setTimeout(()=>{if(btn.isConnected)btn.textContent=phoneShare()?'Share':'Copy'},1800);
 }
+// The two buttons slide to their new place and the pictures open out below them.
+function unfold(was){if(calm())return;const g=$('.hq-go'),d=was-$('[data-k=modes]').getBoundingClientRect().top;g.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});[...app.querySelectorAll('.gm')].forEach((t,i)=>t.animate([{opacity:0,transform:'translateY(-22px) scaleY(.8)'},{opacity:1,transform:'none'}],{duration:240,delay:60+i*35,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'}))}
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-do]');if(!b||b.disabled)return;const v=b.dataset.v,d=b.dataset.do;
   if(d==='copy')return copy(b);if(d==='cover')return picture(b);
   if(d==='story'){show.play('deal');return book.read(storyOf(store.game()),{sound:()=>show.play('deal')})}
   if(d==='full')return book.details('Full result',fullResult(store.game()));
   if(d==='tab'){tab=v;arm='';render();$('.hq-body').scrollTop=0;return}
+  if(d==='modes'){const at=b.getBoundingClientRect().top;modes=!modes;arm='';show.play('deal');render();unfold(at);return}
   if(d==='sound'){snd.click();render();return}
   if(d==='quick'){store.act(s=>{s.quick=s.quick?0:1});render();return}
   if(d==='erase'){if(arm!=='erase'){arm='erase';render();return}arm='';store.act(s=>{for(const k of Object.keys(s))delete s[k];Object.assign(s,E.fresh());Q.ready(s,seed())});render();return}
   if(d==='album')return album(store.state(),store.game()?.found||[]);
   if(d==='swap')store.act(s=>Q.swap(s,v));
   if(d!=='new')arm='';
-  if(d==='exit')tab='play';
+  if(d==='exit'){tab='play';modes=(store.game()?.mode||'solo')!=='solo'}
   hello=d==='open'||d==='new'||d==='next'||d==='loop';
   if(d==='open'){store.clearNotice();store.act(s=>E.open(s,v,seed()))}
   if(d==='new'){const s=store.state();if(s.screen==='home'&&E.unfinished(s.games[v])&&arm!==v){arm=v;render();return}arm='';store.act(s=>E.startNew(s,v,seed()))}
